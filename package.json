@@ -7,11 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit --incremental false",
+    "typecheck": "tsc --noEmit --incremental false && tsc --noEmit --incremental false -p tsconfig.tests.json",
+    "test": "vitest run",
     "test:seo": "python3 scripts/verify-seo.py"
   },
   "dependencies": {
     "next": "^15.5.26",
+    "nodemailer": "^10.6.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "server-only": "^0.0.1"
@@ -25,6 +27,7 @@
     "eslint-config-next": "^15.5.26",
     "postcss": "^8.4.0",
     "tailwindcss": "^3.4.0",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "vitest": "^3.2.7"
   }
 }

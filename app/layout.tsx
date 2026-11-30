@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import AttributionCapture from "@/components/AttributionCapture";
-import GhlChatWidget from "@/components/GhlChatWidget";
 import PageMain from "@/components/PageMain";
 import { siteConfig } from "@/config/site.config";
 import { localBusinessSchema, websiteSchema } from "@/lib/schema";
@@ -58,7 +57,6 @@ export default function RootLayout({
         <Header />
         <PageMain>{children}</PageMain>
         <Footer />
-        <GhlChatWidget />
       </body>
     </html>
   );
