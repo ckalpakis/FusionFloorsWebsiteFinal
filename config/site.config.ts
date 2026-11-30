@@ -764,11 +764,6 @@ export const siteConfig = {
       ],
     },
   ],
-
-  ghl: {
-    chatWidgetId: "",
-    calendarId: "",
-  },
 };
 
 export type SiteConfig = typeof siteConfig;

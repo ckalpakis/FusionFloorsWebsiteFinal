@@ -3,7 +3,6 @@
 import { useState, FormEvent } from "react";
 import { siteConfig } from "@/config/site.config";
 import { getStoredAttribution } from "@/lib/attribution";
-import GhlBookingWidget from "@/components/GhlBookingWidget";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -43,8 +42,7 @@ export default function QuoteForm({
 
     // Honeypot: a field named "website" that's hidden from real visitors
     // via CSS but visible to most bots that blindly fill every input.
-    // If it's non-empty, silently drop the submission instead of sending
-    // spam leads into the CRM.
+    // If it's non-empty, silently drop the submission instead of emailing it.
     const form = e.currentTarget;
     if ((form.elements.namedItem("website") as HTMLInputElement)?.value) {
       setStatus("success");
@@ -55,9 +53,8 @@ export default function QuoteForm({
     const formData = new FormData(form);
 
     // Attach attribution captured on landing (see lib/attribution.ts) and
-    // the page the form was actually submitted from, so GHL can see which
-    // ad/campaign/page drove the lead even if they browsed for a while
-    // before converting.
+    // the page the form was actually submitted from, so the notification
+    // email shows which ad, campaign, and page produced the request.
     formData.set("attribution", JSON.stringify(getStoredAttribution()));
     formData.set("pageUrl", window.location.href);
 
@@ -273,8 +270,6 @@ export default function QuoteForm({
               </p>
             )}
           </form>
-
-          <GhlBookingWidget />
         </div>
       </div>
     </section>

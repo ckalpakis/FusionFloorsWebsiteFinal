@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { syncLeadToGhl, LeadInput } from "@/lib/ghl";
+import { LeadMailer } from "@/lib/lead-mailer";
 
 // Basic in-memory rate limit: blocks obvious burst spam without needing
 // Redis for a single-location marketing site. Resets on redeploy — fine
@@ -22,61 +22,35 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   }
 
-  const formData = await req.formData();
-
-  // Honeypot already checked client-side, but never trust the client —
-  // check again here in case someone bypasses the JS and POSTs directly.
-  if (formData.get("website")) {
-    return NextResponse.json({ ok: true }); // pretend success, drop silently
-  }
-
-  const name = String(formData.get("name") ?? "").trim();
-  const email = String(formData.get("email") ?? "").trim();
-  const phone = String(formData.get("phone") ?? "").trim();
-  const service = String(formData.get("service") ?? "").trim();
-
-  if (!name || !email || !phone || !service) {
+  let formData: FormData;
+  try {
+    formData = await req.formData();
+  } catch {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  let attribution: Record<string, string> = {};
-  try {
-    attribution = JSON.parse(String(formData.get("attribution") ?? "{}"));
-  } catch {
-    // malformed attribution payload — proceed without it rather than fail the lead
+  const parsed = await LeadMailer.parse(formData);
+  if (parsed.status === "spam") {
+    // Pretend it worked so a bot cannot tell the honeypot fired.
+    return NextResponse.json({ ok: true });
+  }
+  if (parsed.status === "invalid") {
+    return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
 
-  const lead: LeadInput = {
-    fullName: name,
-    email,
-    phone,
-    service,
-    source: String(formData.get("source") ?? "Not specified"),
-    details: String(formData.get("details") ?? ""),
-    address1: String(formData.get("street") ?? ""),
-    city: String(formData.get("city") ?? ""),
-    state: String(formData.get("state") ?? ""),
-    postalCode: String(formData.get("zip") ?? ""),
-    utm: attribution,
-    pageUrl: String(formData.get("pageUrl") ?? ""),
-  };
-
-  // Project photos (formData.getAll("photos")) aren't uploaded to GHL's
-  // media library here — that's a multipart upload to a separate GHL
-  // endpoint and worth wiring up once you have real volume. For now,
-  // consider piping them to your own storage (S3/R2/Vercel Blob) and
-  // including the resulting URLs in the note below.
-
   try {
-    await syncLeadToGhl(lead);
+    await LeadMailer.send(parsed.submission);
   } catch (err) {
-    console.error("GHL sync failed:", err);
-    // Do not show a success confirmation when the lead was not saved.
+    console.error(
+      "Lead email failed:",
+      err instanceof Error ? err.message : err
+    );
+    // Do not show a success confirmation when the email was not sent.
     return NextResponse.json(
-      { error: "Unable to save quote request" },
+      { error: "Unable to send quote request" },
       { status: 502 }
     );
   }
 
-  return NextResponse.json({ ok: true, ghlSynced: true });
+  return NextResponse.json({ ok: true });
 }
