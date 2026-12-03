@@ -63,8 +63,8 @@ export default function Header() {
             full header width by justify-between — that's what was
             leaving a large dead gap between the nav links and the
             phone/quote button on wide screens. */}
-        <div className="flex items-center gap-4 md:gap-8 lg:gap-12">
-          <nav className="hidden md:flex items-center gap-4 lg:gap-8 text-xs font-medium uppercase tracking-widest">
+        <div className="flex items-center gap-3 md:gap-6 xl:gap-10">
+          <nav className="hidden xl:flex items-center gap-x-5 2xl:gap-x-7 text-xs font-medium uppercase tracking-widest whitespace-nowrap">
             {links.map((item) => (
               <Link key={item.href} href={item.href} className="hover:text-accent transition-colors">
                 {item.label}
@@ -95,7 +95,7 @@ export default function Header() {
                 are always one tap away, even with the menu closed. */}
             <button
               type="button"
-              className="md:hidden p-1 -mr-1"
+              className="xl:hidden p-1 -mr-1"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-nav"
@@ -119,7 +119,7 @@ export default function Header() {
           // Always solid regardless of scroll/transparency state — an
           // open dropdown over a transparent header would sit directly on
           // top of whatever hero content is behind it and be unreadable.
-          className="md:hidden bg-ink border-t border-paper/10 px-6 py-4 flex flex-col gap-4 text-sm font-medium uppercase tracking-widest"
+          className="xl:hidden bg-ink border-t border-paper/10 px-6 py-4 flex flex-col gap-4 text-sm font-medium uppercase tracking-widest"
         >
           {links.map((item) => (
             <Link

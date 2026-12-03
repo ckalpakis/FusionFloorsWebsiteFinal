@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site.config";
 
-export default function ColorCatalogue() {
+export default function ColorCatalogue({
+  headingLevel = "h2",
+}: {
+  headingLevel?: "h1" | "h2";
+}) {
+  const Heading = headingLevel;
+
   return (
     <section className="border-y border-ink/10 bg-paper px-6 py-16 md:py-20">
       <div className="mx-auto max-w-4xl">
@@ -11,9 +17,9 @@ export default function ColorCatalogue() {
               <span className="inline-block h-px w-6 bg-accent-ink" aria-hidden />
               Color catalogue
             </p>
-            <h2 className="mt-3 font-display text-3xl uppercase leading-none md:text-5xl">
+            <Heading className="mt-3 font-display text-3xl uppercase leading-none md:text-5xl">
               Choose your <span className="text-accent-ink">flake blend.</span>
-            </h2>
+            </Heading>
           </div>
           <p className="max-w-sm text-sm text-ink/65 md:text-right">
             Nine proven blends, available across every coating service.

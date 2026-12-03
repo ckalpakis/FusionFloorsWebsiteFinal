@@ -14,7 +14,7 @@ CANONICAL = 'https://www.fusionfloorswi.com'
 SERVICES = ['garage-floor-epoxy', 'basement-epoxy', 'commercial-epoxy', 'patio-outdoor-coatings']
 CITIES = ['sparta', 'la-crosse', 'onalaska', 'west-salem', 'holmen', 'tomah']
 POST = '/blog/epoxy-garage-floors-western-wisconsin-winters'
-EXPECTED = ['/', '/about', '/contact', '/work', '/services', '/locations', '/blog', POST] + ['/services/'+s for s in SERVICES] + ['/locations/'+c for c in CITIES]
+EXPECTED = ['/', '/about', '/contact', '/work', '/services', '/color-catalog', '/locations', '/blog', POST] + ['/services/'+s for s in SERVICES] + ['/locations/'+c for c in CITIES]
 LEGACY = {
  '/service-garage-floors': '/services/garage-floor-epoxy',
  '/service-basement-floors': '/services/basement-epoxy',
