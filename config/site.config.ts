@@ -110,11 +110,11 @@ export const siteConfig = {
         {
           step: "Surface prep",
           detail:
-            "Diamond grinding or acid etching to properly profile the concrete for adhesion.",
+            "Diamond grinding to properly profile the concrete for adhesion.",
         },
         {
-          step: "Repair & prime",
-          detail: "Cracks and pits filled, primer coat applied.",
+          step: "Repair",
+          detail: "Cracks and pits filled.",
         },
         {
           step: "Base coat + flake or color",
@@ -124,7 +124,7 @@ export const siteConfig = {
         {
           step: "Topcoat & cure",
           detail:
-            "Protective topcoat applied; floor cures before vehicle traffic.",
+            "Polyaspartic topcoat applied; floor cures before vehicle traffic.",
         },
       ],
       costFactors: [
@@ -732,6 +732,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "Color Catalog", href: "/color-catalog" },
     { label: "Locations", href: "/locations" },
     { label: "Work", href: "/work" },
     { label: "Blog", href: "/blog" },
@@ -755,7 +756,7 @@ export const siteConfig = {
         "Salt changes the rhythm of those cycles at the surface. It lowers the temperature at which water freezes, so the top of the slab can thaw and refreeze on days that do not feel like a deep cold snap. The middle of the concrete can stay quiet while the skin keeps cycling. A dry slab can sit through a hard freeze with little new damage. The damaging mix is water plus freezing, with salt keeping that water liquid at lower temperatures and carrying it into the surface. A warm undercarriage dripping onto one spot all afternoon is enough to feed it.",
         "Your garage floor takes more abuse than almost any other surface in the house — hot tires, dropped tools, salt and gravel tracked in all winter. A properly installed epoxy system turns bare or painted concrete into a surface that shrugs all of that off, stays easy to clean, and actually looks finished. In practical terms, the brine stays on top of a continuous coating instead of disappearing into the pores. You can sweep the gravel and mop the tracks before the salt has time to sit. Meltwater stains are easier to deal with because they are on the coating, not locked into the paste. The concrete stops being the wear surface the tires scrub.",
         "A coating is still only as sound as the bond to the slab under it. A durable garage coating resists hot tire pickup, stains, and chipping. It does not turn a breaking slab into a sound one. If the concrete is scaling badly, heavily pitted, or opening along a crack, that condition belongs in the estimate, with photos. The repair comes before anyone talks about a finished look.",
-        "For residential garage floor coatings, the estimate should account for existing paint, cracks, surface preparation and how you use the garage. Old paint or a prior coating needs to be mechanically ground off first. Coating over it is a common reason floors peel, so we always start from bare concrete. The surface is profiled by diamond grinding or acid etching so the new system has something to hold. Cracks and pits are filled, and a primer coat is applied. Then the epoxy base, a decorative flake or a solid color if you want one, and a protective topcoat. The floor cures before vehicle traffic. We handle surface prep, repair, and installation ourselves from start to finish, so there's one crew accountable for the whole job.",
+        "For residential garage floor coatings, the estimate should account for existing paint, cracks, surface preparation and how you use the garage. Old paint or a prior coating needs to be mechanically ground off first. Coating over it is a common reason floors peel, so we always start from bare concrete. The surface is profiled by diamond grinding so the new system has something to hold. Cracks and pits are filled. Then the epoxy base, a decorative flake or a solid color if you want one, and a polyaspartic topcoat. The floor cures before vehicle traffic. We handle surface prep, repair, and installation ourselves from start to finish, so there's one crew accountable for the whole job.",
         "Tell us about road salt, slush, and whether the garage is heated. A detached or unheated garage is a different room from one that stays warm off the house. Mention paint or a sealer already on the concrete. Slab condition and temperature affect prep and when the coating can be installed. If the space is also a workshop, say what else the floor has to handle. Ask about finish options and when the floor can return to foot and vehicle traffic.",
         "Cure time depends on the coating system and site conditions. Ask for the foot-traffic and vehicle-traffic timelines for your floor before installation. Cold is the part that gets missed. Coatings need suitable temperatures to cure, and both the air and the concrete count. An unheated slab can stay cold well after the afternoon outside has softened. A hard cold snap is a poor window for an unheated garage. A heated garage, or a milder stretch of weather, is a different plan, and no single week fits every slab.",
         "When you ask for an estimate, say whether the garage is heated, whether it is detached, and when you need to park on the floor again. Concrete temperature and the selected coating affect installation timing and cure time. That is what keeps the job off a week when the slab cannot cure properly.",

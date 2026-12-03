@@ -10,7 +10,7 @@ export function canonicalUrl(path = "/") {
 }
 
 export const indexablePaths = [
-  "/", "/about", "/services", "/locations", "/work", "/contact",
+  "/", "/about", "/services", "/color-catalog", "/locations", "/work", "/contact",
   ...siteConfig.services.map((s) => `/services/${s.slug}`),
   ...siteConfig.locations.map((l) => `/locations/${l.slug}`),
   ...BlogPosts.indexablePaths(),
