@@ -6,6 +6,7 @@ import ServicesGrid from "@/components/ServicesGrid";
 import VideoGallery from "@/components/VideoGallery";
 import WorkGallery from "@/components/WorkGallery";
 import Reviews from "@/components/Reviews";
+import Owners from "@/components/Owners";
 import FAQAccordion from "@/components/FAQAccordion";
 import QuoteForm from "@/components/QuoteForm";
 import JsonLd from "@/components/JsonLd";
@@ -56,6 +57,7 @@ export default function HomePage() {
       <VideoGallery />
       <WorkGallery />
       <Reviews />
+      <Owners />
       <FAQAccordion />
       <QuoteForm />
     </>
