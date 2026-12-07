@@ -178,6 +178,18 @@ export default async function ServicePage({
             {service.costFactors.length > 0 && (
               <div>
                 <h2 className="font-display uppercase text-2xl">What affects the price</h2>
+                {service.slug === "garage-floor-epoxy" && (
+                  <p className="mt-3 text-sm text-paper/80">
+                    How these factors change the price of a garage floor in Western Wisconsin is covered in{" "}
+                    <Link
+                      href="/blog/epoxy-garage-floor-cost-western-wisconsin"
+                      className="text-accent underline underline-offset-2 hover:text-paper"
+                    >
+                      How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?
+                    </Link>
+                    .
+                  </p>
+                )}
                 <ul className="mt-4 space-y-2 text-paper/80">
                   {service.costFactors.map((factor, i) => (
                     <li key={i} className="flex gap-3">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
 
 export default function FAQAccordion({
@@ -75,6 +76,19 @@ export default function FAQAccordion({
                 </button>
                 <p className={`pb-4 px-3 pl-[3.25rem] text-paper/70 text-sm max-w-xl ${isOpen ? "" : "hidden"}`}>
                   {item.a}
+                  {item.q === "How much does epoxy flooring cost?" && (
+                    <>
+                      {" "}
+                      What sets that price is covered in{" "}
+                      <Link
+                        href="/blog/epoxy-garage-floor-cost-western-wisconsin"
+                        className="text-accent underline underline-offset-2 hover:text-paper"
+                      >
+                        How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?
+                      </Link>
+                      .
+                    </>
+                  )}
                 </p>
               </div>
             );

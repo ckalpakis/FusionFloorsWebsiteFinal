@@ -22,7 +22,31 @@ export type BlogPost = {
   description: string;
   publishedAt: string;
   updatedAt?: string;
-  paragraphs: string[];
+  paragraphs?: string[];
+  sections?: Array<{
+    heading: string;
+    level: 2 | 3;
+    paragraphs?: string[];
+    list?: {
+      ordered: boolean;
+      items: string[];
+    };
+    closing?: string[];
+  }>;
+  faqs?: Array<{
+    question: string;
+    answer: string;
+  }>;
+  sources?: Array<{
+    text: string;
+    url: string;
+  }>;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };
 
 // Single source of truth for one client site.
@@ -742,6 +766,182 @@ export const siteConfig = {
   // Real posts only. An empty list keeps /blog out of the sitemap.
   posts: [
     {
+      slug: "epoxy-garage-floor-cost-western-wisconsin",
+      title: "How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?",
+      description:
+        "What sets the price of an epoxy garage floor in Sparta, La Crosse, Onalaska, Holmen, Tomah, and West Salem, plus national cost ranges and how to get a real number.",
+      publishedAt: "2026-12-07",
+      image: {
+        src: "/images/work-eight.jpg",
+        alt: "Finished flake epoxy floor in a two-car garage in Western Wisconsin",
+        width: 1080,
+        height: 1440,
+      },
+      sections: [
+        {
+          heading: "The short answer",
+          level: 2 as const,
+          paragraphs: [
+            "The cost of an epoxy garage floor depends on three things: how big the floor is, what shape the concrete is in, and which finish you pick. That is true in Sparta, La Crosse, Onalaska, Holmen, Tomah, and West Salem the same as anywhere else. National cost guides put professionally installed epoxy flooring at roughly $2 to $12 per square foot, but that is a general range across the whole country and many kinds of systems. It is not a Fusion Floors price. The only way to get a number you can plan around is for someone to look at your slab.",
+            "This guide explains what goes into the price, so the estimate you get makes sense and you can compare quotes fairly.",
+          ],
+        },
+        {
+          heading: "What national cost guides say (general ranges, not our prices)",
+          level: 2 as const,
+          paragraphs: [
+            "If you want a ballpark before you call anyone, these are the published national figures. Treat them as a starting point for budgeting, not as a quote for a Western Wisconsin garage.",
+          ],
+          list: {
+            ordered: false,
+            items: [
+              "**Per square foot, installed:** Angi puts professional epoxy flooring at $2 to $12 per square foot including materials and labor, with a national average job of $2,526 and most homeowners paying between $1,650 and $3,494 (Angi, updated October 2026). This Old House gives $3 to $12 per square foot for professional installation (This Old House, updated March 2026).",
+              "**By garage size:** Angi's figures for a one-car garage (about 250 square feet) are $750 to $3,000, a two-car garage (about 500 square feet) $1,500 to $6,000, and a three-car garage (about 750 square feet) $2,250 to $9,000.",
+              "**DIY kits:** This Old House puts DIY epoxy at $2 to $5 per square foot in materials, before tools.",
+              "**Crack and chip repair:** Both guides list basic patching at about $25 to $250. Larger structural problems are a separate cost.",
+            ],
+          },
+          closing: [
+            "Those ranges are wide for a reason. A thin, single-coat product rolled over a lightly cleaned slab and a ground, repaired, multi-coat system with a durable topcoat are both called \"epoxy floors,\" and they are not the same job.",
+          ],
+        },
+        {
+          heading: "What changes the price of your floor",
+          level: 2 as const,
+        },
+        {
+          heading: "Square footage",
+          level: 3 as const,
+          paragraphs: [
+            "Size sets most of the number. Measure the length and width of the floor in feet and multiply them to get square feet. A \"two-car garage\" can mean very different sizes, so the measurement matters more than the label. Include any steps, a workshop corner, or a strip along the door you want coated.",
+          ],
+        },
+        {
+          heading: "The condition of the concrete",
+          level: 3 as const,
+          paragraphs: [
+            "Cracks, pits, spalling, and scaling all have to be dealt with before a coating goes down. In Western Wisconsin, winter is often the reason a slab needs extra work. Road salt, brine, and freeze-thaw cycles rough up bare garage concrete over the years, and the tire paths usually take the worst of it. (We wrote about that in [Epoxy Garage Floors in Western Wisconsin Winters](/blog/epoxy-garage-floors-western-wisconsin-winters).) More repair means more time and material. Badly damaged concrete may need repair beyond a coating job, and that belongs in the estimate with photos.",
+          ],
+        },
+        {
+          heading: "Old paint or a previous coating",
+          level: 3 as const,
+          paragraphs: [
+            "If the floor has paint, a sealer, or a failed DIY kit on it, that layer has to come off. A new coating is only as strong as what it is stuck to. On our jobs, old paint or a prior coating is mechanically ground off first, because coating over it is a common reason floors peel. Removing an old layer adds time, so tell us about it up front.",
+          ],
+        },
+        {
+          heading: "The finish you choose",
+          level: 3 as const,
+          paragraphs: [
+            "Solid color, decorative flake, and metallic finishes each change the material and labor involved. Fusion Floors offers all three, and flake comes in nine blends. You can browse them in the [color catalog](/color-catalog). Colors can look different on a screen, so it is worth seeing a physical sample before you decide.",
+          ],
+        },
+        {
+          heading: "What the price should include",
+          level: 2 as const,
+          paragraphs: [
+            "When you compare quotes, compare the steps, not just the total. A Fusion Floors garage floor is installed in this order:",
+          ],
+          list: {
+            ordered: true,
+            items: [
+              "**Surface prep:** diamond grinding to profile the concrete so the coating can bond.",
+              "**Repair:** cracks and pits filled.",
+              "**Base coat and finish:** an epoxy base coat, with decorative flake or a solid color broadcast if you choose one.",
+              "**Topcoat and cure:** a polyaspartic topcoat, and the floor cures before vehicle traffic.",
+            ],
+          },
+          closing: [
+            "The same crew handles prep, repair, and installation from start to finish, so one team is accountable for the whole floor. When another quote is much lower, ask which of those steps it leaves out. Ask how the concrete will be prepared (grinding or something lighter), whether crack repair is included, how many coats go down, and what the topcoat is.",
+          ],
+        },
+        {
+          heading: "Why a cheap quote or a kit can cost more later",
+          level: 2 as const,
+          paragraphs: [
+            "The DIY and low-end numbers above are real, and some people do fine with a kit. The risk is in the prep. A coating that goes over poorly prepared concrete, or over old paint, can lift and peel, and hot tires can pull a weak coating off the floor. Once a floor peels, the failed layer has to be removed before anything new goes down, which means paying for the job twice. That does not mean the most expensive quote is the right one. It means the prep steps are where the value is, and they are worth asking about.",
+          ],
+        },
+        {
+          heading: "How to get a real number for your garage",
+          level: 2 as const,
+          paragraphs: [
+            "Fusion Floors gives free estimates. You can reach us by phone or text at (608) 633-4920, by email at fusionfloorsff@gmail.com, through Facebook Messenger, or with the [estimate form](/contact). To get an accurate number faster, send:",
+          ],
+          list: {
+            ordered: false,
+            items: [
+              "The floor's length and width, or rough square footage",
+              "Photos of the whole floor and close-ups of cracks, pits, or stains",
+              "Whether there is paint, sealer, or an old coating on it",
+              "The finish you are leaning toward (solid, flake, or metallic)",
+              "Whether the garage is heated or unheated, and when you need to park in it again",
+            ],
+          },
+          closing: [
+            "We are based in Sparta and coat garage floors across [Sparta](/locations/sparta), [La Crosse](/locations/la-crosse), [Onalaska](/locations/onalaska), [Holmen](/locations/holmen), [Tomah](/locations/tomah), and [West Salem](/locations/west-salem). Our [garage floor epoxy page](/services/garage-floor-epoxy) has more about the system, and the same pricing factors apply to [basement floors](/services/basement-epoxy). You can see finished floors on [our work page](/work).",
+          ],
+        },
+        {
+          heading: "Epoxy garage floor cost: quick answers",
+          level: 2 as const,
+        },
+      ],
+      faqs: [
+        {
+          question: "How much does an epoxy garage floor cost?",
+          answer:
+            "It depends on the size of the floor, the condition of the concrete, and the finish. National cost guides put professionally installed epoxy flooring at about $2 to $12 per square foot (Angi) or $3 to $12 per square foot (This Old House). Those are general national ranges, not Fusion Floors' prices. Fusion Floors gives a free estimate after seeing the floor.",
+        },
+        {
+          question: "How much does it cost to epoxy a two-car garage?",
+          answer:
+            "Angi lists $1,500 to $6,000 for a two-car garage of about 500 square feet as a national range. Your garage's actual square footage, any repairs, and the finish you pick decide where a real quote lands.",
+        },
+        {
+          question: "Why do epoxy floor quotes vary so much?",
+          answer:
+            "Mostly because of prep and the system being installed. Grinding the concrete, repairing cracks and pits, removing old paint, and adding flake and a durable topcoat all take time and material. A low quote often skips or shortens one of those steps.",
+        },
+        {
+          question: "Does Fusion Floors give prices over the phone?",
+          answer:
+            "Fusion Floors gives an exact number after seeing the space rather than a ballpark over the phone. Estimates are free. Call or text (608) 633-4920 or email fusionfloorsff@gmail.com.",
+        },
+        {
+          question: "Does old paint on my garage floor change the cost?",
+          answer:
+            "Usually, yes. Old paint or a previous coating has to be mechanically ground off before a new coating goes down, because coating over it is a common reason floors peel. Removal adds time to the job.",
+        },
+        {
+          question: "Does flake or metallic cost more than a solid color?",
+          answer:
+            "The finish is one of the main things that changes the price, along with square footage and concrete condition. Fusion Floors offers solid color, decorative flake in nine blends, and metallic finishes, and the estimate is based on the finish you choose.",
+        },
+        {
+          question: "Is a DIY epoxy kit cheaper than hiring a pro?",
+          answer:
+            "Up front, usually. This Old House puts DIY epoxy at $2 to $5 per square foot in materials. The risk is prep: kits applied over poorly prepared or painted concrete are prone to peeling, and a peeled floor has to be stripped before it can be redone.",
+        },
+        {
+          question: "What areas does Fusion Floors serve?",
+          answer:
+            "Fusion Floors is based in Sparta, Wisconsin, and serves La Crosse, Onalaska, Holmen, Tomah, and West Salem. If your town is not on that list, call anyway.",
+        },
+      ],
+      sources: [
+        {
+          text: "Angi, \"How Much Does Epoxy Flooring Cost?\" updated Oct 30, 2026",
+          url: "https://www.angi.com/articles/epoxy-flooring-costs-advantages-and-installation.htm",
+        },
+        {
+          text: "This Old House, \"How Much Does Epoxy Flooring Cost?\" updated Mar 13, 2026",
+          url: "https://www.thisoldhouse.com/flooring/epoxy-floor-cost",
+        },
+      ],
+    },
+    {
       slug: "epoxy-garage-floors-western-wisconsin-winters",
       title: "Epoxy Garage Floors in Western Wisconsin Winters",
       description:
@@ -762,6 +962,7 @@ export const siteConfig = {
         "When you ask for an estimate, say whether the garage is heated, whether it is detached, and when you need to park on the floor again. Concrete temperature and the selected coating affect installation timing and cure time. That is what keeps the job off a week when the slab cannot cure properly.",
         "Day to day, the care is ordinary housekeeping. Knock loose snow off the mats and the wheel wells before it melts into a puddle, when you can. Sweep or rinse salt and gravel instead of leaving a berm of slush along the wall. Mop water that stands in a parking spot. A plastic shovel or a broom is easier on the surface than a metal blade. Mats at the door catch a lot of the mess, and they hold brine too, so shake them out rather than letting them stay wet. If a crack opens, a filled spot lifts, or a patch stays dark after the rest of the floor has dried, write it down. It is useful the next time the floor is looked at.",
         "If this is the winter the dust, the stains, or the paint that will not stay down started to matter, start with the condition of the slab. Fusion Floors is based in [Sparta](/locations/sparta) and installs [garage floor epoxy](/services/garage-floor-epoxy) for homeowners in [La Crosse](/locations/la-crosse), [Onalaska](/locations/onalaska), [Holmen](/locations/holmen), [Tomah](/locations/tomah), and [West Salem](/locations/west-salem). Estimates are free. The city pages note what to mention about salt, heat, and an unheated space. When you are ready, [contact us](/contact) and tell us about the floor.",
+        "What changes the price of that floor, and what a quote should include, is covered in [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
       ],
     },
   ],
