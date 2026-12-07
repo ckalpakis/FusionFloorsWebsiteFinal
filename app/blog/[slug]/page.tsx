@@ -1,35 +1,61 @@
-import type { ReactNode } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
-import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { siteConfig, type BlogPost } from "@/config/site.config";
+import { InlineMarkup } from "@/lib/inline-markup";
+import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/config/site.config";
 import { BlogPosts } from "@/lib/blog";
 
-// Posts are plain paragraphs. A [label](/path) span becomes an internal link.
-function Paragraph({ text }: { text: string }) {
-  const pattern = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
-  const nodes: ReactNode[] = [];
-  let cursor = 0;
-  let match: RegExpExecArray | null;
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > cursor) nodes.push(text.slice(cursor, match.index));
-    const href = match[2];
-    nodes.push(
-      <Link
-        key={`${match.index}-${href}`}
-        href={href}
-        className="text-accent-ink underline underline-offset-2 hover:text-ink"
+const linkClassName = "text-accent-ink underline underline-offset-2 hover:text-ink";
+
+function TextBlock({ text }: { text: string }) {
+  return <p>{InlineMarkup.nodes(text, linkClassName)}</p>;
+}
+
+function PostSection({
+  section,
+}: {
+  section: NonNullable<BlogPost["sections"]>[number];
+}) {
+  const Heading = section.level === 2 ? "h2" : "h3";
+  const list = section.list;
+  return (
+    <section className={section.level === 2 ? "pt-8" : "pt-4"}>
+      <Heading
+        className={
+          section.level === 2
+            ? "font-display text-2xl text-ink leading-tight"
+            : "font-display text-xl text-ink leading-tight"
+        }
       >
-        {match[1]}
-      </Link>,
-    );
-    cursor = match.index + match[0].length;
-  }
-  if (cursor < text.length) nodes.push(text.slice(cursor));
-  return <p>{nodes}</p>;
+        {section.heading}
+      </Heading>
+      {section.paragraphs?.map((paragraph) => (
+        <div key={paragraph} className="mt-4">
+          <TextBlock text={paragraph} />
+        </div>
+      ))}
+      {list && list.items.length > 0 && (
+        <List ordered={list.ordered} items={list.items} />
+      )}
+      {section.closing?.map((paragraph) => (
+        <div key={paragraph} className="mt-4">
+          <TextBlock text={paragraph} />
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function List({ ordered, items }: { ordered: boolean; items: string[] }) {
+  const className = "mt-4 list-outside space-y-2 pl-5 " + (ordered ? "list-decimal" : "list-disc");
+  const children = items.map((item) => (
+    <li key={item}>{InlineMarkup.nodes(item, linkClassName)}</li>
+  ));
+  return ordered ? <ol className={className}>{children}</ol> : <ul className={className}>{children}</ul>;
 }
 
 export const dynamicParams = false;
@@ -65,6 +91,13 @@ export default async function BlogPostPage({
   return (
     <>
       <JsonLd data={articleSchema(post)} />
+      {post.faqs && post.faqs.length > 0 && (
+        <JsonLd
+          data={faqSchema(
+            post.faqs.map((item) => ({ q: item.question, a: item.answer })),
+          )}
+        />
+      )}
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", url: siteConfig.siteUrl },
@@ -84,10 +117,48 @@ export default async function BlogPostPage({
         <h1 className="font-display uppercase text-4xl md:text-5xl mt-3 leading-none max-w-3xl">
           {post.title}
         </h1>
+        {post.image && (
+          <Image
+            src={post.image.src}
+            alt={post.image.alt}
+            width={post.image.width}
+            height={post.image.height}
+            priority
+            className="mt-8 w-full max-w-2xl h-auto"
+          />
+        )}
         <div className="mt-8 max-w-2xl space-y-4 text-ink/80">
-          {post.paragraphs.map((paragraph) => (
-            <Paragraph key={paragraph} text={paragraph} />
+          {post.paragraphs?.map((paragraph) => (
+            <TextBlock key={paragraph} text={paragraph} />
           ))}
+          {post.sections?.map((section) => (
+            <PostSection key={section.heading} section={section} />
+          ))}
+          {post.faqs && post.faqs.length > 0 && (
+            <div className="space-y-6 pt-2">
+              {post.faqs.map((item) => (
+                <div key={item.question}>
+                  <h3 className="font-display text-lg text-ink leading-tight">{item.question}</h3>
+                  <p className="mt-2">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          {post.sources && post.sources.length > 0 && (
+            <section className="pt-8">
+              <h2 className="font-display text-2xl text-ink leading-tight">Sources</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5">
+                {post.sources.map((source) => (
+                  <li key={source.url}>
+                    {source.text}:{" "}
+                    <a href={source.url} className={linkClassName}>
+                      {source.url}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </article>
     </>

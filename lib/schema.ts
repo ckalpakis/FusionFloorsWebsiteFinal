@@ -4,6 +4,7 @@
 // script tags copy-pasted per page.
 
 import { siteConfig, ServiceEntry, LocationEntry, BlogPost } from "@/config/site.config";
+import { InlineMarkup } from "@/lib/inline-markup";
 
 import { canonicalUrl } from "@/lib/urls";
 
@@ -70,8 +71,8 @@ export function faqSchema(items: { q: string; a: string }[]) {
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
+      name: InlineMarkup.plain(item.q),
+      acceptedAnswer: { "@type": "Answer", text: InlineMarkup.plain(item.a) },
     })),
   };
 }
@@ -110,6 +111,7 @@ export function articleSchema(post: BlogPost) {
     publisher: { "@id": `${siteUrl}/#business` },
     mainEntityOfPage: url,
     url,
+    ...(post.image ? { image: `${siteUrl}${post.image.src}` } : {}),
   };
 }
 
