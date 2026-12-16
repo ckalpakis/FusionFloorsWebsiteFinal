@@ -29,6 +29,6 @@ export function serviceAlt(service: ServiceEntry) {
   return service.title;
 }
 
-export function galleryAlt(item: { category: string; caption: string }) {
-  return `${item.category} — ${item.caption}`;
+export function galleryAlt(item: { category: string; caption: string; alt?: string }) {
+  return item.alt || `${item.category} — ${item.caption}`;
 }

@@ -1,3 +1,4 @@
+import { InlineMarkup } from "@/lib/inline-markup";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import ServicesGrid from "@/components/ServicesGrid";
@@ -7,8 +8,8 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = pageMetadata({
-  title: "Epoxy Flooring & Concrete Coating Services",
-  description: "Explore garage, basement, commercial and outdoor concrete coatings from Fusion Floors in Sparta and Western Wisconsin. Request a free estimate.",
+  title: siteConfig.pageCopy.services.seoTitle,
+  description: siteConfig.pageCopy.services.metaDescription,
   path: "/services",
 });
 
@@ -27,6 +28,11 @@ export default function ServicesPage() {
           <span className="text-paper">Services</span>
         </div>
       </nav>
+      <div className="max-w-5xl mx-auto px-6 pt-8 space-y-4 text-ink/80">
+        {siteConfig.pageCopy.services.intro.map((paragraph) => (
+          <p key={paragraph}>{InlineMarkup.nodes(paragraph, InlineMarkup.lightLink)}</p>
+        ))}
+      </div>
       <ServicesGrid
         headingLevel="h1"
         heading="Epoxy Flooring & Concrete Coating Services"

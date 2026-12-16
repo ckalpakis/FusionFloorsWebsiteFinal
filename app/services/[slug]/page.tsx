@@ -9,6 +9,7 @@ import QuoteForm from "@/components/QuoteForm";
 import ColorCatalogue from "@/components/ColorCatalogue";
 import { siteConfig } from "@/config/site.config";
 import { serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { InlineMarkup } from "@/lib/inline-markup";
 import { pageMetadata, serviceAlt } from "@/lib/seo";
 
 // Pre-render one static page per service at build time.
@@ -119,9 +120,31 @@ export default async function ServicePage({
       <section className="px-6 py-16 max-w-4xl mx-auto">
         <div className="max-w-2xl space-y-4 text-ink/80">
           {service.description.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p key={i}>{InlineMarkup.nodes(p, InlineMarkup.lightLink)}</p>
           ))}
         </div>
+
+        {service.included.length > 0 && (
+          <div className="mt-12 max-w-2xl">
+            <h2 className="font-display text-xl font-semibold">What&apos;s included</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-ink/80">
+              {service.included.map((item) => (
+                <li key={item}>{InlineMarkup.nodes(item, InlineMarkup.lightLink)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {service.whoItsFor.length > 0 && (
+          <div className="mt-12 max-w-2xl">
+            <h2 className="font-display text-xl font-semibold">Who it&apos;s for</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-ink/80">
+              {service.whoItsFor.map((item) => (
+                <li key={item}>{InlineMarkup.nodes(item, InlineMarkup.lightLink)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {service.process.length > 0 && (
           <div className="mt-12 max-w-2xl">
@@ -178,18 +201,9 @@ export default async function ServicePage({
             {service.costFactors.length > 0 && (
               <div>
                 <h2 className="font-display uppercase text-2xl">What affects the price</h2>
-                {service.slug === "garage-floor-epoxy" && (
-                  <p className="mt-3 text-sm text-paper/80">
-                    How these factors change the price of a garage floor in Western Wisconsin is covered in{" "}
-                    <Link
-                      href="/blog/epoxy-garage-floor-cost-western-wisconsin"
-                      className="text-accent underline underline-offset-2 hover:text-paper"
-                    >
-                      How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?
-                    </Link>
-                    .
-                  </p>
-                )}
+                <p className="mt-3 text-sm text-paper/80">
+                  {InlineMarkup.nodes(service.priceGuide, InlineMarkup.darkLink)}
+                </p>
                 <ul className="mt-4 space-y-2 text-paper/80">
                   {service.costFactors.map((factor, i) => (
                     <li key={i} className="flex gap-3">
@@ -224,7 +238,7 @@ export default async function ServicePage({
               {service.faq.map((item, i) => (
                 <div key={i}>
                   <p className="font-medium">{item.q}</p>
-                  <p className="mt-1 text-sm text-ink/70">{item.a}</p>
+                  <p className="mt-1 text-sm text-ink/70">{InlineMarkup.nodes(item.a, InlineMarkup.lightLink)}</p>
                 </div>
               ))}
             </div>

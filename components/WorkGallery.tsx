@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
+import { InlineMarkup } from "@/lib/inline-markup";
 import { galleryAlt } from "@/lib/seo";
 
 const HOME_LIMIT = 8;
@@ -12,6 +13,8 @@ export default function WorkGallery({
   headingLevel = "h2",
   variant = "scroll",
   heading = "Our work.",
+  intro,
+  planning,
 }: {
   headingLevel?: "h1" | "h2";
   // "scroll": homepage — capped at 8 images, horizontal scroll strip with
@@ -19,6 +22,8 @@ export default function WorkGallery({
   // "grid": /work page — every gallery image, full-width grid, no cap.
   variant?: "scroll" | "grid";
   heading?: string;
+  intro?: string;
+  planning?: string;
 }) {
   const Heading = headingLevel;
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -99,6 +104,11 @@ export default function WorkGallery({
             <Heading className="font-display uppercase text-4xl md:text-6xl leading-none mt-3">
               {headingLead} <span className="text-accent">{headingTail}</span>
             </Heading>
+            {variant === "grid" && intro && (
+              <p className="max-w-2xl text-paper/80 mt-6">
+                {InlineMarkup.nodes(intro, InlineMarkup.darkLink)}
+              </p>
+            )}
           </div>
           {variant === "scroll" && (
             <Link
@@ -185,6 +195,12 @@ export default function WorkGallery({
             </div>
           ))}
         </div>
+      )}
+
+      {variant === "grid" && planning && (
+        <p className="max-w-6xl mx-auto mt-8 text-paper/80">
+          {InlineMarkup.nodes(planning, InlineMarkup.darkLink)}
+        </p>
       )}
     </section>
   );

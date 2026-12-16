@@ -26,11 +26,31 @@ export function localBusinessSchema() {
     email: business.email,
     image: `${siteUrl}${business.logoSrc}`,
     logo: `${siteUrl}${business.logoSrc}`,
+    description: business.tagline,
+    foundingDate: business.foundedYear,
     areaServed: siteConfig.locations.map((l) => ({
       "@type": "City",
       name: `${l.name}, ${l.state}`,
     })),
     sameAs: business.sameAs,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: business.phoneHref.replace("tel:", ""),
+      email: business.email,
+      contactType: "customer service",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Floor coating services",
+      itemListElement: siteConfig.services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: s.title,
+          url: `${siteUrl}/services/${s.slug}`,
+        },
+      })),
+    },
   };
 }
 
@@ -38,7 +58,9 @@ export function serviceSchema(service: ServiceEntry) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${siteUrl}/services/${service.slug}#service`,
     serviceType: service.title,
+    category: "Concrete floor coating",
     name: service.title,
     description: service.metaDescription,
     url: `${siteUrl}/services/${service.slug}`,
@@ -54,6 +76,7 @@ export function locationServiceSchema(location: LocationEntry) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    serviceType: "Epoxy floor coatings",
     name: `${business.name} — ${location.name}, ${location.state}`,
     description: location.metaDescription,
     url: `${siteUrl}/locations/${location.slug}`,

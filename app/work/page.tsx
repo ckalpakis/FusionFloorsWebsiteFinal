@@ -9,8 +9,8 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = pageMetadata({
-  title: "Epoxy & Concrete Coating Projects and Reviews",
-  description: "See Fusion Floors garage, basement and outdoor concrete coating photos and customer feedback from Western Wisconsin. Request a free estimate for your floor.",
+  title: siteConfig.pageCopy.work.seoTitle,
+  description: siteConfig.pageCopy.work.metaDescription,
   path: "/work",
 });
 
@@ -32,7 +32,9 @@ export default function WorkPage() {
       <WorkGallery
         headingLevel="h1"
         variant="grid"
-        heading="Epoxy & Concrete Coating Projects and Reviews"
+        heading={siteConfig.pageCopy.work.heading}
+        intro={siteConfig.pageCopy.work.intro}
+        planning={siteConfig.pageCopy.work.planning}
       />
       <Reviews />
       {/* This page used to end on the last photo with nothing to do next
