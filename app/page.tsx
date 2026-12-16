@@ -14,9 +14,8 @@ import { faqSchema } from "@/lib/schema";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = pageMetadata({
-  title: siteConfig.hero.headline,
-  description:
-    "Epoxy and concrete floor coatings for garages, basements, patios, and commercial spaces across Western Wisconsin and the La Crosse area. Free estimates from Fusion Floors.",
+  title: siteConfig.pageCopy.home.seoTitle,
+  description: siteConfig.pageCopy.home.metaDescription,
   path: "/",
 });
 

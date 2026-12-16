@@ -1,3 +1,4 @@
+import { InlineMarkup } from "@/lib/inline-markup";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export async function generateMetadata({
   const location = getLocation(slug);
   if (!location) notFound();
   return pageMetadata({
-    title: location.h1,
+    title: location.seoTitle ?? location.h1,
     description: location.metaDescription,
     path: `/locations/${location.slug}`,
   });
@@ -125,6 +126,36 @@ export default async function LocationPage({
           <div className="max-w-2xl space-y-4 text-ink/80">
             {location.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {location.sections.length > 0 && (
+        <section className="px-6 pb-16 max-w-4xl mx-auto">
+          <div className="max-w-2xl space-y-12">
+            {location.sections.map((section) => (
+              <div key={section.heading}>
+                <h2 className="font-display text-xl font-semibold max-w-2xl">{section.heading}</h2>
+                {"paragraphs" in section && section.paragraphs?.map((paragraph) => (
+                  <p key={paragraph} className="mt-4 text-ink/80">
+                    {InlineMarkup.nodes(paragraph, InlineMarkup.lightLink)}
+                  </p>
+                ))}
+                {"items" in section && section.items && section.items.length > 0 && (
+                  <ul className="mt-4 space-y-3 text-ink/80">
+                    {section.items.map((item) => (
+                      <li key={item.href}>
+                        <Link href={item.href} className={InlineMarkup.lightLink}>
+                          {item.label}
+                        </Link>
+                        {": "}
+                        {InlineMarkup.nodes(item.text, InlineMarkup.lightLink)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             ))}
           </div>
         </section>
@@ -240,7 +271,7 @@ export default async function LocationPage({
               {location.faq.map((item) => (
                 <div key={item.q}>
                   <p className="font-medium">{item.q}</p>
-                  <p className="mt-1 text-sm text-ink/70">{item.a}</p>
+                  <p className="mt-1 text-sm text-ink/70">{InlineMarkup.nodes(item.a, InlineMarkup.lightLink)}</p>
                 </div>
               ))}
             </div>

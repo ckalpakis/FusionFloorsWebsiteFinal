@@ -100,6 +100,36 @@ export const siteConfig = {
     ],
   },
 
+  pageCopy: {
+    home: {
+      seoTitle: "Epoxy Floor Coatings in Western Wisconsin",
+      metaDescription:
+        "Epoxy floor coatings for garages, basements, patios and commercial spaces in La Crosse, Onalaska, Holmen, West Salem, Sparta and Tomah. Free estimates.",
+    },
+    services: {
+      seoTitle: "Epoxy Floor Coating Services in Sparta, WI",
+      metaDescription:
+        "Garage floor epoxy, basement epoxy, patio and outdoor coatings, and commercial epoxy floors in Sparta, La Crosse and Western Wisconsin. Free estimates.",
+      intro: [
+        "Fusion Floors installs four kinds of concrete floor coating from our base in Sparta: [garage floor epoxy](/services/garage-floor-epoxy), [basement epoxy flooring](/services/basement-epoxy), [commercial epoxy flooring](/services/commercial-epoxy), and [patio and outdoor coatings](/services/patio-outdoor-coatings). Each service page explains what is included, the process, and what to send for an estimate.",
+        "We serve [Sparta](/locations/sparta), [La Crosse](/locations/la-crosse), [Onalaska](/locations/onalaska), [Holmen](/locations/holmen), [West Salem](/locations/west-salem) and [Tomah](/locations/tomah). Wondering about price? Read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
+      ],
+    },
+    locations: {
+      seoTitle: "Epoxy Flooring Service Areas in Western WI",
+    },
+    work: {
+      seoTitle: "Epoxy & Concrete Coating Projects & Reviews",
+      metaDescription:
+        "See epoxy garage, basement, patio and flake floor projects by Fusion Floors, plus reviews from homeowners and businesses in Western Wisconsin. Free estimates.",
+      heading: "Epoxy floor projects and reviews.",
+      intro:
+        "Photos of epoxy and concrete coating projects by Fusion Floors, a Sparta-based crew serving La Crosse, Onalaska, Holmen, West Salem and Tomah. The gallery shows garage floors with full flake systems, a finished basement floor, and outdoor patios, walkways and stairs. Finishes include decorative flake blends. Below the photos are reviews from homeowners and a business owner. To see flake options up close, visit the [color catalog](/color-catalog), or read about each service: [garage floor epoxy](/services/garage-floor-epoxy), [basement epoxy flooring](/services/basement-epoxy), [patio and outdoor coatings](/services/patio-outdoor-coatings) and [commercial epoxy flooring](/services/commercial-epoxy).",
+      planning:
+        "Planning a floor? See [service areas](/locations) or [request a free estimate](/contact).",
+    },
+  },
+
   about: {
     eyebrow: "About",
     heading: "Epoxy flooring, done right, across Western Wisconsin.",
@@ -120,16 +150,32 @@ export const siteConfig = {
       slug: "garage-floor-epoxy",
       number: "01",
       title: "Garage Floor Epoxy",
-      seoTitle: "Garage Floor Epoxy & Concrete Coatings",
+      seoTitle: "Garage Floor Epoxy in Sparta & La Crosse WI",
       h1: "Garage Floor Epoxy & Concrete Coatings",
       shortDescription:
         "Durable epoxy coating for garage floors — resists hot tire pickup, stains, and chipping.",
       metaDescription:
-        "Residential garage floor coatings in Sparta and Western Wisconsin. Explore epoxy garage floors and concrete coating options. Get a free estimate from Fusion Floors.",
+        "Garage floor epoxy in Sparta, La Crosse and Western Wisconsin: diamond-ground prep, crack repair, flake or solid color, and a polyaspartic topcoat. Estimates are free.",
       description: [
         "Your garage floor takes more abuse than almost any other surface in the house — hot tires, dropped tools, salt and gravel tracked in all winter. A properly installed epoxy system turns bare or painted concrete into a surface that shrugs all of that off, stays easy to clean, and actually looks finished.",
         "For residential garage floor coatings, the estimate should account for existing paint, cracks, surface preparation and how you use the garage. Ask about finish options and when the floor can return to foot and vehicle traffic.",
+        "Fusion Floors installs garage floor epoxy in Sparta, where we are based, and across La Crosse, Onalaska, Holmen, West Salem and Tomah. Every garage starts with bare, properly prepared concrete, because coating over old paint or a failed coating is the most common reason floors peel.",
       ],
+      included: [
+        "Surface prep: diamond grinding to profile the concrete for adhesion",
+        "Repair: cracks and pits filled",
+        "Base coat: an epoxy base, with decorative flake or solid color broadcast if selected",
+        "Topcoat and cure: a polyaspartic topcoat; the floor cures before vehicle traffic",
+        "Prep, repair and installation by the same crew, and a free estimate",
+      ],
+      whoItsFor: [
+        "Bare or painted concrete that is chipping, staining or dusting",
+        "Hot tire marks or peeling from a prior coating or DIY kit",
+        "Cracks or pitting in the slab",
+        "Garages that collect road salt, slush and gravel every winter",
+      ],
+      priceGuide:
+        "How these factors change the price of a garage floor in Western Wisconsin is covered in [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
       process: [
         {
           step: "Surface prep",
@@ -171,6 +217,26 @@ export const siteConfig = {
           q: "Can epoxy go over an existing painted floor?",
           a: "Usually no — old paint or a prior coating needs to be mechanically ground off first. Coating over it is the #1 reason DIY epoxy jobs peel within a year, so we always start from bare concrete.",
         },
+        {
+          q: "What is included in a garage floor coating?",
+          a: "Diamond grinding to prepare the concrete, repair of cracks and pits, an epoxy base coat with decorative flake or solid color if selected, and a polyaspartic topcoat. The floor then cures before vehicle traffic.",
+        },
+        {
+          q: "What finish options are there for a garage floor?",
+          a: "Solid color, decorative flake and metallic. Flake comes in nine blends, which you can browse in the [color catalog](/color-catalog). Colors can look different on a screen, so see a physical sample before deciding.",
+        },
+        {
+          q: "What should I tell you about a garage in winter?",
+          a: "Mention road salt, slush and how you clean the floor, and say whether the garage is heated, whether it is detached, and when you need to park on it again. Our post on [epoxy garage floors in Western Wisconsin winters](/blog/epoxy-garage-floors-western-wisconsin-winters) covers salt and cold-weather care.",
+        },
+        {
+          q: "How much does a garage floor coating cost?",
+          a: "It depends on square footage, the condition of the concrete and the finish you choose. Estimates are free, and we give an exact number after seeing the space. See [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
+        },
+        {
+          q: "Which towns do you serve for garage floors?",
+          a: "Fusion Floors is based in Sparta and serves La Crosse, Onalaska, Holmen, West Salem and Tomah.",
+        },
       ],
       imageSrc: "/images/service-garage-epoxy.jpg",
     },
@@ -179,16 +245,31 @@ export const siteConfig = {
       slug: "basement-epoxy",
       number: "02",
       title: "Basement Floor Epoxy",
-      seoTitle: "Basement Epoxy Flooring in Western Wisconsin",
+      seoTitle: "Basement Epoxy Flooring in Western WI",
       h1: "Basement Epoxy Flooring & Concrete Coatings",
       shortDescription:
         "Moisture-resistant epoxy flooring for basements and interior concrete slabs.",
       metaDescription:
-        "Basement epoxy flooring and concrete coatings in Sparta and Western Wisconsin. Discuss your slab, moisture concerns and finish options with Fusion Floors.",
+        "Basement epoxy flooring in Sparta, La Crosse and Western Wisconsin. We check slab moisture first, then prep and coat for a bright, easy-to-clean floor. Free estimates.",
       description: [
-        "Basement floor coatings start with the condition of the concrete. Tell us about damp areas, previous paint and how you plan to use the space so moisture concerns and preparation can be discussed before choosing an epoxy system.",
-        "The result is a bright, easy-to-clean floor for a rec room, home gym, or finished basement that holds up the way a painted slab never does.",
+        "A basement floor starts with the condition of the concrete. Tell us about damp areas, seepage, old paint and how you plan to use the space, so moisture and preparation are settled before anyone picks a coating. We check concrete moisture levels before committing to a coating system.",
+        "Done well, a coated basement floor is bright and easy to clean, whether the room becomes a rec room, a home gym, a workshop or a finished living space. It holds up in ways a painted slab often does not.",
       ],
+      included: [
+        "Moisture testing: concrete moisture levels are checked before a coating system is chosen",
+        "Surface prep: grinding or etching as needed",
+        "Coating application with an epoxy system suited to interior and basement conditions",
+        "Solid color, decorative flake or metallic finishes; see the [color catalog](/color-catalog)",
+        "A free estimate",
+      ],
+      whoItsFor: [
+        "Homeowners finishing a basement into a rec room, gym, office or living space",
+        "Dusty or spalling basement concrete that is hard to keep clean",
+        "Basements with old paint or a previous coating that is wearing off",
+        "Anyone planning a basement renovation who wants the floor decided early",
+      ],
+      priceGuide:
+        "The same factors apply to most floors. Our guide explains them: [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
       process: [
         {
           step: "Moisture testing",
@@ -217,6 +298,26 @@ export const siteConfig = {
           q: "Is epoxy safe for a basement that's had moisture issues?",
           a: "Moisture concerns need to be evaluated before selecting a coating. Tell us about seepage, damp areas or previous coating failures when requesting your basement estimate.",
         },
+        {
+          q: "What is involved in coating a basement floor?",
+          a: "We check the concrete's moisture levels, prepare the surface by grinding or etching as needed, and then apply an epoxy system suited to interior and basement conditions.",
+        },
+        {
+          q: "Can basement floor paint be replaced with epoxy?",
+          a: "Tell us about previous paint when you ask for an estimate. As with garage floors, old paint or a prior coating generally needs to be removed so the new coating bonds to sound concrete.",
+        },
+        {
+          q: "What finish can I choose for a basement floor?",
+          a: "Solid color, decorative flake or metallic. The finish you pick is one of the things that affects the price, along with square footage and moisture conditions.",
+        },
+        {
+          q: "What affects the cost of a basement floor?",
+          a: "Square footage, existing moisture conditions and the finish you choose. Our [epoxy garage floor cost guide](/blog/epoxy-garage-floor-cost-western-wisconsin) explains how these factors change a quote.",
+        },
+        {
+          q: "Which towns do you serve for basement floors?",
+          a: "Fusion Floors is based in Sparta and serves La Crosse, Onalaska, Holmen, West Salem and Tomah.",
+        },
       ],
       imageSrc: "/images/service-basement-epoxy.jpg",
     },
@@ -225,15 +326,31 @@ export const siteConfig = {
       slug: "commercial-epoxy",
       number: "03",
       title: "Commercial & Industrial Epoxy",
-      seoTitle: "Commercial Epoxy Flooring in Western Wisconsin",
+      seoTitle: "Commercial Epoxy Flooring in La Crosse, WI",
       h1: "Commercial Epoxy Flooring & Concrete Coatings",
       shortDescription:
         "Heavy-duty epoxy coatings for commercial and industrial floors.",
       metaDescription:
-        "Commercial epoxy flooring for shops, retail and warehouse spaces in Sparta, La Crosse and nearby Western Wisconsin communities. Request a free estimate.",
+        "Commercial epoxy flooring for shops, retail and warehouse floors in La Crosse, Sparta and Western Wisconsin. Tell us your hours and downtime. Free estimates.",
       description: [
-        "Fusion Floors offers commercial epoxy flooring and concrete coatings in Sparta and Western Wisconsin, including La Crosse, Onalaska, West Salem, Holmen and Tomah. For retail floors, shops and warehouse spaces, discuss foot traffic, equipment, spills and cleaning needs when requesting an estimate. Installation timing and return to service depend on the space and selected system.",
+        "Fusion Floors installs commercial epoxy flooring and concrete coatings for shops, retail spaces, warehouses and other business floors in Sparta, La Crosse, Onalaska, West Salem, Holmen and Tomah. A business floor has to stand up to daily foot traffic, equipment and spills, and it has to be easy to clean, so we start with how the space is used rather than with a color.",
+        "The owners handle surface prep, repair and installation themselves from start to finish, so one crew is accountable for the whole floor. Before we schedule, we talk through your operating hours, access and how long the space can be out of use.",
       ],
+      included: [
+        "A site assessment that looks at traffic, equipment, spills and cleaning needs",
+        "Surface preparation and coating application, with the schedule set during the estimate",
+        "Solid color, decorative flake or metallic finishes; the [color catalog](/color-catalog) shows the nine flake blends",
+        "Prep, repair and installation by the same crew",
+        "A free estimate",
+      ],
+      whoItsFor: [
+        "Shops and service areas where tools, equipment and spills are part of the day",
+        "Retail and customer-facing floors where appearance and easy cleaning matter",
+        "Warehouse and storage floors with regular traffic",
+        "Businesses that need the install planned around operating hours",
+      ],
+      priceGuide:
+        "The same factors apply to most floors. Our guide explains them: [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
       process: [
         {
           step: "Site assessment",
@@ -260,6 +377,26 @@ export const siteConfig = {
           q: "Can you install around our business hours?",
           a: "Tell us your operating hours and any downtime constraints when requesting an estimate. We can discuss scheduling and the cure time needed before the space returns to use.",
         },
+        {
+          q: "What kinds of commercial floors do you coat?",
+          a: "Shops, retail spaces and warehouse floors, along with other business concrete. Tell us what the space is used for, the traffic it sees and any spills it has to handle.",
+        },
+        {
+          q: "What should we send for a commercial estimate?",
+          a: "The rough square footage, photos of the floor, the type of traffic and equipment, any spills or chemicals, your operating hours, and how long the space can be out of use.",
+        },
+        {
+          q: "What finish options are there for a commercial floor?",
+          a: "Solid color, decorative flake and metallic finishes. The color catalog shows the nine flake blends we offer. We help you choose based on the space and how it is used.",
+        },
+        {
+          q: "Which towns do you serve for commercial flooring?",
+          a: "Fusion Floors is based in Sparta and serves La Crosse, Onalaska, Holmen, West Salem and Tomah. If your town is not on that list, call anyway.",
+        },
+        {
+          q: "Who does the work?",
+          a: "Fusion Floors is owned and run by two brothers. The people you talk to are the ones who prep the concrete, make the repairs and install the coating.",
+        },
       ],
       imageSrc: "/images/service-commercial-epoxy.jpg",
     },
@@ -268,16 +405,32 @@ export const siteConfig = {
       slug: "patio-outdoor-coatings",
       number: "04",
       title: "Patio & Outdoor Coatings",
-      seoTitle: "Patio & Outdoor Concrete Coatings in Western Wisconsin",
+      seoTitle: "Patio & Outdoor Coatings in Western WI",
       h1: "Patio & Outdoor Concrete Coatings",
       shortDescription:
         "Durable, slip-resistant concrete coatings for patios, walkways, steps, and outdoor living spaces.",
       metaDescription:
-        "Concrete coatings for patios, walkways and exterior steps in Sparta and Western Wisconsin. Discuss surface condition and finish options with Fusion Floors.",
+        "Patio, walkway and outdoor step coatings in Sparta, La Crosse and Western Wisconsin, with slip-resistant texture for sun, snow and freeze-thaw. Free estimates.",
       description: [
         "Patios, walkways, and exterior steps have to handle sun, rain, snow, freeze-thaw cycles, and the grit that comes with a Wisconsin winter. We install outdoor concrete coating systems selected for exterior exposure, traction, and the way you use the space.",
         "A properly prepared and coated surface is easier to clean, more comfortable to live with, and gives worn concrete a finished look. We assess the slab, repair damage where appropriate, and help you choose a texture and color that work with your home and outdoor space.",
+        "If the project includes a garage or basement as well as outdoor concrete, list each surface separately. Indoor and outdoor concrete face different conditions and can need different prep and a different coating.",
       ],
+      included: [
+        "An outdoor assessment of the concrete, drainage, exposure, cracks and any existing coating",
+        "Mechanical surface preparation, with suitable cracks or damaged areas repaired",
+        "An exterior-suitable coating system in the color and slip-resistant texture you choose",
+        "Cure time before the patio, walkway or steps return to normal use",
+        "A free estimate",
+      ],
+      whoItsFor: [
+        "Worn, stained or hard-to-clean patio concrete",
+        "Peeling paint or a failed coating on an outdoor surface",
+        "Walkways and exterior steps that get wet, snowy or icy",
+        "Outdoor living areas that need a more finished, slip-resistant surface",
+      ],
+      priceGuide:
+        "The same factors apply to most floors. Our guide explains them: [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
       process: [
         {
           step: "Outdoor assessment",
@@ -321,6 +474,22 @@ export const siteConfig = {
           q: "Will an outdoor coating be slippery when wet?",
           a: "Outdoor surfaces can be finished with added texture for better traction. We'll recommend a slip-resistant finish based on whether the area is a patio, walkway, or set of steps.",
         },
+        {
+          q: "Which outdoor surfaces can be coated?",
+          a: "Patios, walkways, exterior steps and other outdoor living spaces. Include photos that show edges, drainage and worn areas when you ask for an estimate.",
+        },
+        {
+          q: "What affects the cost of a patio coating?",
+          a: "Square footage, the condition of the concrete and repairs needed, the layout including steps and edges, removal of any existing coating, and the color, texture and coating system you choose.",
+        },
+        {
+          q: "How should I prepare for an outdoor coating estimate?",
+          a: "Send photos of the whole surface and close-ups of cracks, peeling or worn spots. Mention drainage, where water collects, and any paint or old coating on the concrete.",
+        },
+        {
+          q: "Which towns do you serve for patio and outdoor coatings?",
+          a: "Fusion Floors is based in Sparta and serves La Crosse, Onalaska, Holmen, West Salem and Tomah.",
+        },
       ],
       imageSrc: "/images/work-four.jpg",
     },
@@ -345,9 +514,10 @@ export const siteConfig = {
       slug: "sparta",
       name: "Sparta",
       state: "WI",
+      seoTitle: "Epoxy & Garage Floor Coatings in Sparta, WI",
       h1: "Epoxy Floor Coatings in Sparta, WI",
       metaDescription:
-        "Epoxy floor coatings in Sparta, WI, where Fusion Floors is based. Garage, basement, patio, and commercial concrete coatings. Free estimates.",
+        "Epoxy and garage floor coatings in Sparta, WI, home of Fusion Floors. Garage, basement, patio and commercial concrete coatings from a local crew. Free estimates.",
       blurb:
         "Fusion Floors is based in Sparta and coats garages, basements, patios, outdoor spaces, and commercial floors here and across Western Wisconsin.",
       body: [
@@ -382,6 +552,52 @@ export const siteConfig = {
         "Fusion Floors is based in Sparta. For a garage floor estimate, tell us about winter salt buildup, peeling paint and any cracks so preparation can be included in the project discussion.",
         "Planning a basement renovation as well as a garage coating? Describe each slab separately: basement moisture, garage traffic and the intended use of each space affect the choice of finish.",
       ],
+      sections: [
+        {
+          heading: "Epoxy flooring in Sparta, from a Sparta-based crew",
+          paragraphs: [
+            "Fusion Floors is based in Sparta, Wisconsin, and is run by two brothers. Sparta jobs do not start with a drive from another city, and the people who quote the floor are the ones who grind, repair and coat it.",
+            "Most Sparta requests are for one of four things: a garage floor, a basement floor, a patio or other outdoor concrete, or a commercial or shop floor. An estimate starts with how you use the space and what shape the slab is in.",
+          ],
+        },
+        {
+          heading: "Floor coating services in Sparta",
+          items: [
+            {
+              label: "Garage floor epoxy in Sparta",
+              href: "/services/garage-floor-epoxy",
+              text: "diamond-ground prep, crack and pit repair, an epoxy base with flake or solid color, and a polyaspartic topcoat.",
+            },
+            {
+              label: "Basement epoxy flooring in Sparta",
+              href: "/services/basement-epoxy",
+              text: "moisture levels checked first, then prep and an epoxy system suited to basement conditions.",
+            },
+            {
+              label: "Patio and outdoor coatings in Sparta",
+              href: "/services/patio-outdoor-coatings",
+              text: "patios, walkways and exterior steps, with a slip-resistant texture.",
+            },
+            {
+              label: "Commercial epoxy flooring in Sparta",
+              href: "/services/commercial-epoxy",
+              text: "shops, retail and warehouse floors, scheduled around your operating hours.",
+            },
+          ],
+        },
+        {
+          heading: "Planning a Sparta garage or basement",
+          paragraphs: [
+            "For a garage, tell us about winter salt buildup, peeling paint and any cracks. For a basement, tell us about damp areas or old paint. If you are coating both, describe each slab separately, because basement moisture and garage traffic call for different choices.",
+          ],
+        },
+        {
+          heading: "Helpful guides",
+          paragraphs: [
+            "See finished floors on [our work page](/work), browse flake blends in the [color catalog](/color-catalog), and read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin) and [Epoxy Garage Floors in Western Wisconsin Winters](/blog/epoxy-garage-floors-western-wisconsin-winters).",
+          ],
+        },
+      ],
       recentProject: null as RecentProject | null,
       testimonial: null as Testimonial | null,
     },
@@ -389,9 +605,10 @@ export const siteConfig = {
       slug: "la-crosse",
       name: "La Crosse",
       state: "WI",
+      seoTitle: "Epoxy & Garage Floor Coating, La Crosse WI",
       h1: "Epoxy Floor Coatings in La Crosse, WI",
       metaDescription:
-        "Epoxy floor coatings in La Crosse, WI, about 30 miles west of Sparta. Garages, basements, patios, and commercial floors. Free estimates from Fusion Floors.",
+        "Epoxy and garage floor coatings in La Crosse, WI, about 30 miles west of our Sparta base. Garages, basements, patios and commercial floors. Free estimates.",
       blurb:
         "Fusion Floors coats garages, basements, patios, outdoor spaces, and commercial floors in La Crosse, about 30 miles west of our Sparta base.",
       body: [
@@ -425,6 +642,52 @@ export const siteConfig = {
         "If your garage is detached or unheated, mention that when requesting an estimate. Concrete temperature and the selected coating affect installation timing and cure time.",
         "For a retail or shop floor in La Crosse, include the space’s operating hours and typical traffic so the estimate can account for access and return to service.",
       ],
+      sections: [
+        {
+          heading: "Garage and basement floor coatings in La Crosse",
+          paragraphs: [
+            "La Crosse is the largest city in Fusion Floors' service area, about 30 miles west of our Sparta base on I-90. We coat garage floors, basements, patios and other outdoor concrete, and commercial floors such as shops and retail spaces in La Crosse.",
+            "La Crosse searches often name the garage specifically, so here is the short version: a Fusion Floors garage floor is diamond ground, cracks and pits are filled, an epoxy base coat goes down with flake or solid color if you choose it, and a polyaspartic topcoat finishes it.",
+          ],
+        },
+        {
+          heading: "Floor coating services in La Crosse",
+          items: [
+            {
+              label: "Garage floor epoxy in La Crosse",
+              href: "/services/garage-floor-epoxy",
+              text: "for attached, detached and unheated garages; mention which yours is.",
+            },
+            {
+              label: "Basement epoxy flooring in La Crosse",
+              href: "/services/basement-epoxy",
+              text: "for older or previously painted slabs; send photos of the finish and any damp areas.",
+            },
+            {
+              label: "Patio and outdoor coatings in La Crosse",
+              href: "/services/patio-outdoor-coatings",
+              text: "for patios, walkways and exterior steps.",
+            },
+            {
+              label: "Commercial epoxy flooring in La Crosse",
+              href: "/services/commercial-epoxy",
+              text: "for retail and shop floors; include operating hours and typical traffic.",
+            },
+          ],
+        },
+        {
+          heading: "What to send with a La Crosse estimate",
+          paragraphs: [
+            "Photos help most. For a basement, include the existing finish and any damp areas, because surface condition and moisture matter more than color. For a detached or unheated garage, say so, because concrete temperature and the chosen coating affect installation timing and cure time. Include the neighborhood and what the floor is used for.",
+          ],
+        },
+        {
+          heading: "Helpful guides",
+          paragraphs: [
+            "Read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin) before comparing quotes, and see finished work on [our work page](/work). Nearby pages: [Onalaska](/locations/onalaska) and [Holmen](/locations/holmen).",
+          ],
+        },
+      ],
       recentProject: null as RecentProject | null,
       testimonial: null as Testimonial | null,
     },
@@ -432,9 +695,10 @@ export const siteConfig = {
       slug: "onalaska",
       name: "Onalaska",
       state: "WI",
+      seoTitle: "Epoxy & Garage Floor Coatings, Onalaska WI",
       h1: "Epoxy Floor Coatings in Onalaska, WI",
       metaDescription:
-        "Epoxy floor coatings in Onalaska, WI, about 25 miles west of Sparta, near Lake Onalaska. Garage, basement, patio, and commercial concrete. Free estimates.",
+        "Epoxy and garage floor coatings in Onalaska, WI, near Lake Onalaska. Garage, basement, patio and commercial concrete coatings from Fusion Floors. Free estimates.",
       blurb:
         "Fusion Floors coats garages, basements, patios, outdoor spaces, and commercial floors in Onalaska, about 25 miles west of Sparta.",
       body: [
@@ -468,6 +732,52 @@ export const siteConfig = {
         "Compare solid color and decorative flake finishes with the way you use the garage. Parking, storage and workshop areas can have different cleanup and appearance priorities.",
         "Let us know whether the garage is heated and when you need vehicle access again. Those details help frame the installation and curing discussion.",
       ],
+      sections: [
+        {
+          heading: "Epoxy and garage floor coatings in Onalaska",
+          paragraphs: [
+            "Onalaska sits about 25 miles west of Sparta, between West Salem and La Crosse along Lake Onalaska. Fusion Floors coats garage floors, basements, patios and outdoor concrete, and commercial floors in Onalaska.",
+            "Garages are a common Onalaska request. A larger attached garage and a smaller utility space can need different prep, so photos of the slab help the estimate more than a description alone.",
+          ],
+        },
+        {
+          heading: "Floor coating services in Onalaska",
+          items: [
+            {
+              label: "Garage floor epoxy in Onalaska",
+              href: "/services/garage-floor-epoxy",
+              text: "compare solid color and decorative flake with how you use the garage.",
+            },
+            {
+              label: "Basement epoxy flooring in Onalaska",
+              href: "/services/basement-epoxy",
+              text: "a finished, easy-to-clean surface for a basement living space, gym or workshop.",
+            },
+            {
+              label: "Patio and outdoor coatings in Onalaska",
+              href: "/services/patio-outdoor-coatings",
+              text: "outdoor concrete finished for exposure and traction.",
+            },
+            {
+              label: "Commercial epoxy flooring in Onalaska",
+              href: "/services/commercial-epoxy",
+              text: "business floors planned around access and return to service.",
+            },
+          ],
+        },
+        {
+          heading: "Choosing a finish for an Onalaska garage",
+          paragraphs: [
+            "Parking, storage and workshop areas have different cleanup and appearance priorities. Solid color gives a uniform look, decorative flake helps hide dust and small marks, and metallic gives a flowing, high-gloss look. The [color catalog](/color-catalog) shows the nine flake blends. Let us know whether the garage is heated and when you need vehicle access again.",
+          ],
+        },
+        {
+          heading: "Helpful guides",
+          paragraphs: [
+            "The gallery on [our work page](/work) includes a full flake garage floor in Onalaska. For winter care, read [Epoxy Garage Floors in Western Wisconsin Winters](/blog/epoxy-garage-floors-western-wisconsin-winters).",
+          ],
+        },
+      ],
       recentProject: null as RecentProject | null,
       testimonial: null as Testimonial | null,
     },
@@ -475,9 +785,10 @@ export const siteConfig = {
       slug: "holmen",
       name: "Holmen",
       state: "WI",
+      seoTitle: "Epoxy & Garage Floor Coatings in Holmen, WI",
       h1: "Epoxy Floor Coatings in Holmen, WI",
       metaDescription:
-        "Epoxy floor coatings in Holmen, WI, about 30 miles west of Sparta. Garage, basement, patio, and shop floors in the La Crosse area. Request a free estimate.",
+        "Epoxy and garage floor coatings in Holmen, WI, in the La Crosse area. Garage, basement, patio, shop and commercial floors from Fusion Floors. Free estimates.",
       blurb:
         "Fusion Floors serves Holmen, about 30 miles west of Sparta, with coatings for garages, basements, patios, outdoor spaces, shops, and commercial floors.",
       body: [
@@ -502,6 +813,10 @@ export const siteConfig = {
           q: "What should a Holmen garage estimate mention about winter?",
           a: "Tell us about road salt, slush, and whether the garage is heated. Those details are part of choosing a finish.",
         },
+        {
+          q: "Do you install concrete floor coatings in Holmen?",
+          a: "Yes. Fusion Floors installs concrete floor coatings in Holmen for garages, basements, patios, walkways, and shop or commercial floors.",
+        },
       ],
       nearby: ["onalaska", "la-crosse", "west-salem"],
       imageSrc: undefined as string | undefined,
@@ -511,6 +826,52 @@ export const siteConfig = {
         "If the project includes both indoor and outdoor concrete, list each surface separately. A garage, patio and walkway may need different preparation and coating choices.",
         "Tell us about road salt, slush and cleaning routines when discussing a garage finish, and whether the space is heated during colder months.",
       ],
+      sections: [
+        {
+          heading: "Concrete floor coatings in Holmen",
+          paragraphs: [
+            "Holmen is about 30 miles west of Sparta, north of Onalaska in the La Crosse area. Fusion Floors coats garages, basements, patios, walkways, and shop or commercial concrete in Holmen.",
+            "Holmen searches use several names for the same job, including epoxy floors, concrete floor coatings and garage floor coatings. Whatever you call it, the job starts with the slab: its condition, any old coating, and how the space is used.",
+          ],
+        },
+        {
+          heading: "Floor coating services in Holmen",
+          items: [
+            {
+              label: "Garage floor epoxy in Holmen",
+              href: "/services/garage-floor-epoxy",
+              text: "tell us about road salt, slush, cleaning routines and whether the garage is heated.",
+            },
+            {
+              label: "Basement epoxy flooring in Holmen",
+              href: "/services/basement-epoxy",
+              text: "moisture checked before a coating system is chosen.",
+            },
+            {
+              label: "Patio and outdoor coatings in Holmen",
+              href: "/services/patio-outdoor-coatings",
+              text: "patios and walkways assessed for drainage and exposure.",
+            },
+            {
+              label: "Commercial and shop floor coatings in Holmen",
+              href: "/services/commercial-epoxy",
+              text: "shop floors assessed for traffic and spills.",
+            },
+          ],
+        },
+        {
+          heading: "Start with the slab, not the square footage",
+          paragraphs: [
+            "For a Holmen garage or shop, include close-up photos of cracks, pitting and previous coatings along with an overall view. If the project includes both indoor and outdoor concrete, list each surface separately, because a garage, a patio and a walkway may need different preparation and coating choices.",
+          ],
+        },
+        {
+          heading: "Helpful guides",
+          paragraphs: [
+            "Read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin), and see nearby [Onalaska](/locations/onalaska) and [La Crosse](/locations/la-crosse).",
+          ],
+        },
+      ],
       recentProject: null as RecentProject | null,
       testimonial: null as Testimonial | null,
     },
@@ -518,9 +879,10 @@ export const siteConfig = {
       slug: "tomah",
       name: "Tomah",
       state: "WI",
+      seoTitle: "Epoxy & Garage Floor Coatings in Tomah, WI",
       h1: "Epoxy Floor Coatings in Tomah, WI",
       metaDescription:
-        "Epoxy floor coatings in Tomah, WI, about 20 miles east of Sparta on I-90. Garage, basement, patio, and commercial floors. Free estimates from Fusion Floors.",
+        "Epoxy and garage floor coatings in Tomah, WI, about 20 miles east of Sparta on I-90. Garage, basement, patio, shop and commercial floors. Free estimates.",
       blurb:
         "Fusion Floors installs coatings in Tomah, about 20 miles east of Sparta, for garages, basements, patios, outdoor spaces, shops, and commercial floors.",
       body: [
@@ -545,6 +907,10 @@ export const siteConfig = {
           q: "Can one Tomah estimate cover a garage and a basement?",
           a: "Yes. Describe each area and send photos. A residential request can include the garage, the basement, and outdoor concrete.",
         },
+        {
+          q: "Can you coat a shop floor in Tomah?",
+          a: "Yes. Commercial epoxy flooring covers shop and retail floors in Tomah. Include traffic, equipment, spills and how long the space can be out of use.",
+        },
       ],
       nearby: ["sparta", "west-salem"],
       imageSrc: undefined as string | undefined,
@@ -554,6 +920,52 @@ export const siteConfig = {
         "Share operating hours, access constraints and how long the space can be out of use. Installation and curing need to be planned before moving stock or equipment.",
         "Residential projects in Tomah can include garage, basement and outdoor concrete. Send photos of each area and describe the intended use when requesting an estimate.",
       ],
+      sections: [
+        {
+          heading: "Epoxy floor coatings in Tomah, for homes and shops",
+          paragraphs: [
+            "Tomah is about 20 miles east of Sparta on I-90, near where I-90 and I-94 meet. Fusion Floors installs coatings in Tomah for garage floors, basements, patio and outdoor concrete, and commercial or shop floors.",
+            "Tomah is the only town besides Sparta with a commercial review on our site, from a business owner in Tomah. You can read it with the other reviews on [our work page](/work).",
+          ],
+        },
+        {
+          heading: "Floor coating services in Tomah",
+          items: [
+            {
+              label: "Garage floor epoxy in Tomah",
+              href: "/services/garage-floor-epoxy",
+              text: "residential garage floors, prepped by diamond grinding.",
+            },
+            {
+              label: "Basement epoxy flooring in Tomah",
+              href: "/services/basement-epoxy",
+              text: "can be quoted together with a garage or outdoor concrete.",
+            },
+            {
+              label: "Patio and outdoor coatings in Tomah",
+              href: "/services/patio-outdoor-coatings",
+              text: "patios, walkways and steps with slip-resistant texture.",
+            },
+            {
+              label: "Commercial epoxy flooring in Tomah",
+              href: "/services/commercial-epoxy",
+              text: "shop and retail floors; include traffic, equipment, spills and downtime limits.",
+            },
+          ],
+        },
+        {
+          heading: "Planning a shop or commercial floor in Tomah",
+          paragraphs: [
+            "A service area and a customer-facing retail floor have different priorities. Share operating hours, access constraints and how long the space can be out of use, so installation and curing are planned before stock or equipment is moved. Residential projects can include the garage, basement and outdoor concrete in one request; send photos of each area.",
+          ],
+        },
+        {
+          heading: "Helpful guides",
+          paragraphs: [
+            "Read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin). Nearby: [Sparta](/locations/sparta).",
+          ],
+        },
+      ],
       recentProject: null as RecentProject | null,
       testimonial: null as Testimonial | null,
     },
@@ -561,9 +973,10 @@ export const siteConfig = {
       slug: "west-salem",
       name: "West Salem",
       state: "WI",
+      seoTitle: "Epoxy & Garage Floor Coating, West Salem WI",
       h1: "Epoxy Floor Coatings in West Salem, WI",
       metaDescription:
-        "Epoxy floor coatings in West Salem, WI, about 15 miles west of Sparta on I-90. Garage, basement, patio, and outbuilding coatings. Free estimates.",
+        "Epoxy and garage floor coatings in West Salem, WI, on I-90 between Sparta and La Crosse. Garages, workshops, outbuildings, basements and patios. Free estimates.",
       blurb:
         "Fusion Floors serves West Salem, about 15 miles west of Sparta on I-90, with coatings for garages, basements, patios, outdoor spaces, shops, and outbuildings.",
       body: [
@@ -588,6 +1001,10 @@ export const siteConfig = {
           q: "What should I mention about an unheated garage or outbuilding?",
           a: "Say if the space is unheated and whether paint or a sealer is already on the concrete. Slab condition and temperature affect prep and when the coating can be installed.",
         },
+        {
+          q: "What garage floor finishes can I choose in West Salem?",
+          a: "Solid color, decorative flake in nine blends, and metallic finishes. The color catalog shows the flake blends.",
+        },
       ],
       nearby: ["sparta", "la-crosse", "onalaska"],
       imageSrc: undefined as string | undefined,
@@ -596,6 +1013,52 @@ export const siteConfig = {
         "For a West Salem garage, workshop or outbuilding, describe what uses the floor: passenger vehicles, tools, storage or other equipment. The intended use helps guide the concrete coating discussion.",
         "Mention unheated spaces and any existing paint or sealer before scheduling. The slab condition and temperature affect preparation and installation timing.",
         "For a patio or exterior steps, include photos showing the edges, drainage and worn areas. Outdoor concrete needs a finish selected for exposure and traction.",
+      ],
+      sections: [
+        {
+          heading: "Garage, workshop and outbuilding floors in West Salem",
+          paragraphs: [
+            "West Salem is about 15 miles west of Sparta on I-90, between Sparta and the La Crosse area. Fusion Floors coats garages, workshops and outbuildings in West Salem, plus basements, patios and exterior steps.",
+            "West Salem pages already show up for searches about clear, solid color and flake garage floor systems. Fusion Floors offers solid color, decorative flake in nine blends, and metallic finishes. A clear coat on its own is not a finish we list, so ask during the estimate if that is what you have in mind.",
+          ],
+        },
+        {
+          heading: "Floor coating services in West Salem",
+          items: [
+            {
+              label: "Garage floor epoxy in West Salem",
+              href: "/services/garage-floor-epoxy",
+              text: "for garages, workshops and outbuildings; say what uses the floor.",
+            },
+            {
+              label: "Basement epoxy flooring in West Salem",
+              href: "/services/basement-epoxy",
+              text: "basement concrete prepared and coated for interior use.",
+            },
+            {
+              label: "Patio and outdoor coatings in West Salem",
+              href: "/services/patio-outdoor-coatings",
+              text: "patios and exterior steps; photos of edges, drainage and worn areas help.",
+            },
+            {
+              label: "Commercial floor coating in West Salem",
+              href: "/services/commercial-epoxy",
+              text: "shop floors, with traffic and equipment described up front.",
+            },
+          ],
+        },
+        {
+          heading: "Unheated spaces and existing coatings",
+          paragraphs: [
+            "Say what uses the floor, such as passenger vehicles, tools, storage or other equipment. Mention if the space is unheated and whether paint or a sealer is already on the concrete, because slab condition and temperature affect preparation and installation timing.",
+          ],
+        },
+        {
+          heading: "Helpful guides",
+          paragraphs: [
+            "See [our work page](/work) for finished flake floors, and read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin). Nearby: [Sparta](/locations/sparta) and [Onalaska](/locations/onalaska).",
+          ],
+        },
       ],
       recentProject: null as RecentProject | null,
       testimonial: null as Testimonial | null,
@@ -626,46 +1089,55 @@ export const siteConfig = {
       imageSrc: "/images/work-one.jpg",
       category: "Garage",
       caption: "Full flake system, Onalaska",
+      alt: "Garage floor with a full flake epoxy system in Onalaska",
     },
     {
       imageSrc: "/images/work-two.jpg",
       category: "Outdoor",
       caption: "Creekbed finish, walkway and stairs",
+      alt: "Outdoor walkway and stairs with a Creekbed flake finish",
     },
     {
       imageSrc: "/images/work-three.jpg",
       category: "Flake",
       caption: "Domino blend broadcast",
+      alt: "Domino flake blend broadcast on a floor coating",
     },
     {
       imageSrc: "/images/work-four.jpg",
       category: "Patio",
       caption: "Outdoor Patio with Loon Flake",
+      alt: "Outdoor patio with a Loon flake finish",
     },
     {
       imageSrc: "/images/work-five.jpg",
       category: "Basement",
       caption: "Finished basement flooring",
+      alt: "Finished basement floor with an epoxy coating",
     },
     {
       imageSrc: "/images/work-six.jpg",
       category: "Flake",
       caption: "Opal flake blend",
+      alt: "Opal flake blend on a coated floor",
     },
     {
       imageSrc: "/images/work-seven.jpg",
       category: "Garage",
       caption: "Loon flake finish",
+      alt: "Garage floor with a Loon flake finish",
     },
     {
       imageSrc: "/images/work-eight.jpg",
       category: "Garage",
       caption: "Two-car garage full install",
+      alt: "Two-car garage with a finished epoxy floor",
     },
     {
       imageSrc: "/images/work-nine.jpg",
       category: "Flake",
       caption: "Showroom-style flake floor",
+      alt: "Showroom-style floor with a flake finish",
     },
   ],
 

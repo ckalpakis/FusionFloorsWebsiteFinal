@@ -1,6 +1,7 @@
 """Crawl the running production build. Usage: python3 scripts/verify-seo.py [origin]."""
 import concurrent.futures
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -88,8 +89,13 @@ def check_page(path):
  return path,p
 
 status,_,xml=request('/sitemap.xml'); assert status==200
-urls=[el.text for el in ET.fromstring(xml).findall('{*}url/{*}loc')]
-assert len(urls)==len(set(urls))==len(EXPECTED),urls
+sitemap_root=ET.fromstring(xml)
+url_nodes=sitemap_root.findall('{*}url')
+urls=[el.text for el in sitemap_root.findall('{*}url/{*}loc')]
+assert len(urls)==len(set(urls))==len(EXPECTED)==20,urls
+for node in url_nodes:
+ lastmod=node.find('{*}lastmod')
+ assert lastmod is not None and lastmod.text and re.fullmatch(r'\d{4}-\d{2}-\d{2}', lastmod.text), lastmod.text if lastmod is not None else None
 assert set(urls)=={CANONICAL+p for p in EXPECTED},urls
 for url in urls:
  assert url.startswith('https://www.fusionfloorswi.com'), url
@@ -103,11 +109,19 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: pages=dict(po
 assert len({p.title for p in pages.values()})==len(pages),'Duplicate title'
 assert len({p.meta['description'] for p in pages.values()})==len(pages),'Duplicate description'
 CITY_NAMES={'sparta':'Sparta','la-crosse':'La Crosse','onalaska':'Onalaska','holmen':'Holmen','tomah':'Tomah','west-salem':'West Salem'}
+LOCATION_TITLES={
+ '/locations/sparta':'Epoxy & Garage Floor Coatings in Sparta, WI | Fusion Floors',
+ '/locations/la-crosse':'Epoxy & Garage Floor Coating, La Crosse WI | Fusion Floors',
+ '/locations/onalaska':'Epoxy & Garage Floor Coatings, Onalaska WI | Fusion Floors',
+ '/locations/holmen':'Epoxy & Garage Floor Coatings in Holmen, WI | Fusion Floors',
+ '/locations/tomah':'Epoxy & Garage Floor Coatings in Tomah, WI | Fusion Floors',
+ '/locations/west-salem':'Epoxy & Garage Floor Coating, West Salem WI | Fusion Floors',
+}
 for slug,name in CITY_NAMES.items():
  path=f'/locations/{slug}'
  expected=f'Epoxy Floor Coatings in {name}, WI'
  assert pages[path].h1==[expected],(path,pages[path].h1)
- assert pages[path].title==expected+' | Fusion Floors',pages[path].title
+ assert pages[path].title==LOCATION_TITLES[path],pages[path].title
  service_links=[href for href in pages[path].links if href.startswith('/services/')]
  neighbor_links=[href for href in pages[path].links if href.startswith('/locations/') and href!=path]
  assert len(service_links)>=4,(path,service_links)
@@ -119,7 +133,20 @@ for slug in CITIES: assert f'/locations/{slug}' in home.links, slug
 assert 'Western Wisconsin' in pages['/about'].h1[0]
 assert pages['/services'].h1[0]=='Epoxy Flooring & Concrete Coating Services'
 assert pages['/locations'].h1[0]=='Epoxy Flooring Service Areas in Western Wisconsin'
-assert 'Projects' in pages['/work'].h1[0] and 'Reviews' in pages['/work'].h1[0]
+work_h1=pages['/work'].h1[0].casefold()
+assert 'projects' in work_h1 and 'reviews' in work_h1, pages['/work'].h1
+# Part 2 leaves these titles unchanged. They already exceed 60 characters.
+# The new length check covers every other rendered title.
+UNCHANGED_LONG_TITLES={
+ '/contact':'Free Estimate for Epoxy Flooring & Concrete Coatings | Fusion Floors',
+ '/blog/epoxy-garage-floor-cost-western-wisconsin':'How Much Does an Epoxy Garage Floor Cost in Western Wisconsin? | Fusion Floors',
+ '/blog/epoxy-garage-floors-western-wisconsin-winters':'Epoxy Garage Floors in Western Wisconsin Winters | Fusion Floors',
+}
+for path,p in pages.items():
+ if path in UNCHANGED_LONG_TITLES:
+  assert p.title==UNCHANGED_LONG_TITLES[path],(path,p.title)
+  continue
+ assert len(p.title)<=60,(path,len(p.title),p.title)
 blog=pages['/blog']
 assert 'No posts yet.' not in blog.text()
 assert POST in blog.links, blog.links

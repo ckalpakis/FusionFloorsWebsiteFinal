@@ -16,6 +16,40 @@ export const indexablePaths = [
   ...BlogPosts.indexablePaths(),
 ];
 
+/** Fixed sitemap dates. Never derived from the build clock. */
+export class SitemapFreshness {
+  static readonly dates: Record<string, string> = {
+    "/": "2026-12-15",
+    "/services": "2026-12-15",
+    "/services/garage-floor-epoxy": "2026-12-15",
+    "/services/basement-epoxy": "2026-12-15",
+    "/services/commercial-epoxy": "2026-12-15",
+    "/services/patio-outdoor-coatings": "2026-12-15",
+    "/locations/sparta": "2026-12-15",
+    "/locations/la-crosse": "2026-12-15",
+    "/locations/onalaska": "2026-12-15",
+    "/locations/holmen": "2026-12-15",
+    "/locations/west-salem": "2026-12-15",
+    "/locations/tomah": "2026-12-15",
+    "/work": "2026-12-15",
+    "/blog/epoxy-garage-floor-cost-western-wisconsin": "2026-12-07",
+    "/blog/epoxy-garage-floors-western-wisconsin-winters": "2026-11-24",
+    "/about": "2026-12-07",
+    "/contact": "2026-12-07",
+    "/color-catalog": "2026-12-07",
+    "/locations": "2026-12-07",
+    "/blog": "2026-12-07",
+  };
+
+  static lastModified(path: string): string {
+    const value = SitemapFreshness.dates[path];
+    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      throw new Error(`Missing sitemap lastmod for ${path}`);
+    }
+    return value;
+  }
+}
+
 /** Routes that exist even when noindex, so case and trailing slashes still collapse. */
 const routablePaths = new Set([...indexablePaths, "/blog"]);
 

@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site.config";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "Epoxy Flooring Service Areas in Western Wisconsin",
+  title: siteConfig.pageCopy.locations.seoTitle,
   description: "Explore Fusion Floors services in Sparta, La Crosse, Onalaska, West Salem, Holmen and Tomah. Get a free estimate for your concrete floor coating project.",
   path: "/locations",
 });
