@@ -187,7 +187,7 @@ export default async function BlogPostPage({
                 {post.sources.map((source) => (
                   <li key={source.url}>
                     {source.text}:{" "}
-                    <a href={source.url} className={linkClassName}>
+                    <a href={source.url} className={`${linkClassName} break-all`}>
                       {source.url}
                     </a>
                   </li>
