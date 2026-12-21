@@ -16,7 +16,8 @@ SERVICES = ['garage-floor-epoxy', 'basement-epoxy', 'commercial-epoxy', 'patio-o
 CITIES = ['sparta', 'la-crosse', 'onalaska', 'west-salem', 'holmen', 'tomah']
 POST = '/blog/epoxy-garage-floors-western-wisconsin-winters'
 COST = '/blog/epoxy-garage-floor-cost-western-wisconsin'
-EXPECTED = ['/', '/about', '/contact', '/work', '/services', '/color-catalog', '/locations', '/blog', POST, COST] + ['/services/'+s for s in SERVICES] + ['/locations/'+c for c in CITIES]
+COMPARE = '/blog/epoxy-vs-polyaspartic-vs-polyurea-wisconsin-garages'
+EXPECTED = ['/', '/about', '/contact', '/work', '/services', '/color-catalog', '/locations', '/blog', POST, COST, COMPARE] + ['/services/'+s for s in SERVICES] + ['/locations/'+c for c in CITIES]
 LEGACY = {
  '/service-garage-floors': '/services/garage-floor-epoxy',
  '/service-basement-floors': '/services/basement-epoxy',
@@ -92,7 +93,7 @@ status,_,xml=request('/sitemap.xml'); assert status==200
 sitemap_root=ET.fromstring(xml)
 url_nodes=sitemap_root.findall('{*}url')
 urls=[el.text for el in sitemap_root.findall('{*}url/{*}loc')]
-assert len(urls)==len(set(urls))==len(EXPECTED)==20,urls
+assert len(urls)==len(set(urls))==len(EXPECTED)==21,urls
 for node in url_nodes:
  lastmod=node.find('{*}lastmod')
  assert lastmod is not None and lastmod.text and re.fullmatch(r'\d{4}-\d{2}-\d{2}', lastmod.text), lastmod.text if lastmod is not None else None
@@ -150,7 +151,11 @@ for path,p in pages.items():
 blog=pages['/blog']
 assert 'No posts yet.' not in blog.text()
 assert POST in blog.links, blog.links
+assert COST in blog.links, blog.links
+assert COMPARE in blog.links, blog.links
 assert 'November 24, 2026' in blog.text()
+assert 'December 7, 2026' in blog.text()
+assert 'December 21, 2026' in blog.text()
 post=pages[POST]
 articles=[x for x in post.schema if x.get('@type')=='Article']
 assert len(articles)==1, post.schema
@@ -165,6 +170,27 @@ assert business['@id']==CANONICAL+'/#business'
 assert 'salt and gravel tracked in all winter' in post.text()
 for href in ['/services/garage-floor-epoxy','/contact']+[f'/locations/{c}' for c in CITIES]:
  assert href in post.links,(POST,href)
+compare=pages[COMPARE]
+compare_articles=[x for x in compare.schema if x.get('@type')=='Article']
+assert len(compare_articles)==1, compare.schema
+compare_article=compare_articles[0]
+assert compare_article['headline']==compare.h1[0], compare_article
+assert compare.h1==['Epoxy vs. Polyaspartic vs. Polyurea for Wisconsin Garages'], compare.h1
+assert compare.title=='Epoxy vs. Polyaspartic vs. Polyurea | Fusion Floors', compare.title
+assert compare_article['datePublished']=='2026-12-21', compare_article
+assert compare_article.get('dateModified')=='2026-12-21', compare_article
+assert compare_article['author']=={'@type':'Organization','name':business['name'],'url':CANONICAL+'/'}, compare_article['author']
+assert compare_article['publisher']=={'@id':business['@id']}, (compare_article['publisher'], business['@id'])
+compare_faqs=[x for x in compare.schema if x.get('@type')=='FAQPage']
+assert len(compare_faqs)==1, compare.schema
+assert 'Concrete Network' in compare.text()
+assert 'https://www.concretenetwork.com/concrete/garage_floor/best-coating.html' in compare.links
+assert any(img.get('alt')=='Garage floor with a full flake epoxy and polyaspartic coating system in Onalaska, Wisconsin' and img.get('width')=='960' and img.get('height')=='1279' for img in compare.images), compare.images
+assert '<table' in request(COMPARE)[2] and '<thead' in request(COMPARE)[2] and '<tbody' in request(COMPARE)[2]
+for href in ['/services/garage-floor-epoxy','/services/patio-outdoor-coatings','/contact','/color-catalog', COST, POST]+[f'/locations/{c}' for c in CITIES]:
+ assert href in compare.links,(COMPARE,href)
+for path in ['/services/garage-floor-epoxy', COST, POST, '/locations/west-salem', '/locations/la-crosse']:
+ assert COMPARE in pages[path].links,(path, pages[path].links)
 # Every internal page link must point directly to an indexable page, a blog post, or a valid fragment.
 allowed=set(pages)
 for path,p in pages.items():

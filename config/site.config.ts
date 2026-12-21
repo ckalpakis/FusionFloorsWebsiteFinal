@@ -19,6 +19,7 @@ type Review = {
 export type BlogPost = {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;
@@ -30,6 +31,10 @@ export type BlogPost = {
     list?: {
       ordered: boolean;
       items: string[];
+    };
+    table?: {
+      headers: string[];
+      rows: string[][];
     };
     closing?: string[];
   }>;
@@ -160,6 +165,7 @@ export const siteConfig = {
         "Your garage floor takes more abuse than almost any other surface in the house — hot tires, dropped tools, salt and gravel tracked in all winter. A properly installed epoxy system turns bare or painted concrete into a surface that shrugs all of that off, stays easy to clean, and actually looks finished.",
         "For residential garage floor coatings, the estimate should account for existing paint, cracks, surface preparation and how you use the garage. Ask about finish options and when the floor can return to foot and vehicle traffic.",
         "Fusion Floors installs garage floor epoxy in Sparta, where we are based, and across La Crosse, Onalaska, Holmen, West Salem and Tomah. Every garage starts with bare, properly prepared concrete, because coating over old paint or a failed coating is the most common reason floors peel.",
+        "The garage system uses an epoxy base coat, with decorative flake or solid color if you choose it, then a polyaspartic topcoat. For how those layers compare with standard polyurea, read [Epoxy vs. Polyaspartic vs. Polyurea for Wisconsin Garages](/blog/epoxy-vs-polyaspartic-vs-polyurea-wisconsin-garages).",
       ],
       included: [
         "Surface prep: diamond grinding to profile the concrete for adhesion",
@@ -684,7 +690,7 @@ export const siteConfig = {
         {
           heading: "Helpful guides",
           paragraphs: [
-            "Read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin) before comparing quotes, and see finished work on [our work page](/work). Nearby pages: [Onalaska](/locations/onalaska) and [Holmen](/locations/holmen).",
+            "Read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin) before comparing quotes, and see finished work on [our work page](/work). If you are weighing coating types, read [Epoxy vs. Polyaspartic vs. Polyurea for Wisconsin Garages](/blog/epoxy-vs-polyaspartic-vs-polyurea-wisconsin-garages). Nearby pages: [Onalaska](/locations/onalaska) and [Holmen](/locations/holmen).",
           ],
         },
       ],
@@ -1056,7 +1062,7 @@ export const siteConfig = {
         {
           heading: "Helpful guides",
           paragraphs: [
-            "See [our work page](/work) for finished flake floors, and read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin). Nearby: [Sparta](/locations/sparta) and [Onalaska](/locations/onalaska).",
+            "See [our work page](/work) for finished flake floors, and read [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin). For how epoxy, polyaspartic, and polyurea compare on a garage floor, read [Epoxy vs. Polyaspartic vs. Polyurea for Wisconsin Garages](/blog/epoxy-vs-polyaspartic-vs-polyurea-wisconsin-garages). Nearby: [Sparta](/locations/sparta) and [Onalaska](/locations/onalaska).",
           ],
         },
       ],
@@ -1238,6 +1244,198 @@ export const siteConfig = {
   // Real posts only. An empty list keeps /blog out of the sitemap.
   posts: [
     {
+      slug: "epoxy-vs-polyaspartic-vs-polyurea-wisconsin-garages",
+      title: "Epoxy vs. Polyaspartic vs. Polyurea for Wisconsin Garages",
+      seoTitle: "Epoxy vs. Polyaspartic vs. Polyurea",
+      description:
+        "Compare epoxy, polyaspartic, and polyurea garage floor coatings for Western Wisconsin winters: UV stability, cure time, concrete prep, hybrid systems, and what to ask before hiring.",
+      publishedAt: "2026-12-21",
+      image: {
+        src: "/images/work-one.jpg",
+        alt: "Garage floor with a full flake epoxy and polyaspartic coating system in Onalaska, Wisconsin",
+        width: 960,
+        height: 1279,
+      },
+      sections: [
+        {
+          heading: "The short answer",
+          level: 2 as const,
+          paragraphs: [
+            "Epoxy, polyurea, and polyaspartic are three concrete coating chemistries, and polyaspartic is actually a specialized type of polyurea. Epoxy builds a thick, strong base coat on properly ground concrete, standard polyurea cures very fast but can yellow in sunlight, and polyaspartic stays UV-stable with strong chemical and hot-tire resistance. For many Wisconsin garages, a hybrid system that pairs an epoxy base coat with decorative flake and a polyaspartic topcoat gives you the strengths of both.",
+            "If you are comparing quotes in [Sparta](/locations/sparta), [La Crosse](/locations/la-crosse), [Onalaska](/locations/onalaska), [Holmen](/locations/holmen), [West Salem](/locations/west-salem), or [Tomah](/locations/tomah), you will hear installers use all three names. Understanding what each layer actually does makes it much easier to compare estimates fairly.",
+          ],
+        },
+        {
+          heading: "Side-by-side comparison: epoxy vs. polyaspartic vs. polyurea",
+          level: 2 as const,
+          table: {
+            headers: ["Feature", "Epoxy", "Standard Polyurea", "Polyaspartic (Aliphatic Polyurea)"],
+            rows: [
+              [
+                "Chemistry",
+                "Two-part epoxy resin + polyamine hardener",
+                "Two-part fast-reacting polymer",
+                "Specialized UV-stable subtype of polyurea",
+              ],
+              [
+                "UV stability (sunlight)",
+                "Can amber or chalk in direct sun without a UV-stable topcoat",
+                "Can discolor in direct sunlight",
+                "UV-stable; resists yellowing near open garage doors",
+              ],
+              [
+                "Typical cure time (general industry)",
+                "Longer cure; foot traffic ~24 hours, vehicle traffic up to a week for full epoxy systems (Concrete Network)",
+                "Very fast; often return to service within 1 day",
+                "Fast; typically return to service in 1 to 2 days",
+              ],
+              [
+                "Working time during install",
+                "Longer working time; easier to build thickness and hide minor slab flaws",
+                "Very short (sometimes ~10 minutes); little room for error",
+                "Short, though more forgiving than standard polyurea",
+              ],
+              [
+                "Moisture sensitivity",
+                "Requires clean, profiled, dry concrete",
+                "Sensitive to high moisture vapor emission",
+                "Cannot be installed over high moisture vapor transmission without addressing moisture",
+              ],
+              [
+                "Common role in a garage system",
+                "Thick, high-adhesion base coat and flake receiver",
+                "Fast-cure base coat in 1-day systems",
+                "Clear protective topcoat (or full system) for UV, salt, and hot-tire resistance",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "What is an epoxy garage floor coating?",
+          level: 2 as const,
+          paragraphs: [
+            "An epoxy garage floor coating is a two-part thermosetting resin system made by mixing an epoxy resin with a polyamine hardener. Once cured over diamond-ground concrete, it forms a dense, hard surface that resists vehicle traffic, oil, automotive fluids, and abrasion.",
+            "According to [Concrete Network](https://www.concretenetwork.com/concrete/garage_floor/best-coating.html) (updated August 2024), epoxy can be applied thickly enough to help level minor imperfections in a concrete slab, and it gives installers a longer working window than fast-setting polyureas. The trade-offs with an all-epoxy system are longer cure times (often 24 hours for foot traffic and up to a week for vehicles), sensitivity to cold installation temperatures (typically not applied below 50 degrees F), and the risk of ambering if left exposed to direct sunlight without a UV-stable topcoat.",
+          ],
+        },
+        {
+          heading: "What is a polyurea garage floor coating?",
+          level: 2 as const,
+          paragraphs: [
+            "A polyurea garage floor coating is a fast-reacting two-part polymer that hardens rapidly after mixing, sometimes in as little as 10 minutes. Because it stays slightly flexible after curing, it offers strong impact resistance and handles a wider range of application temperatures than traditional epoxy.",
+            "One detail that often confuses homeowners comparing quotes: all polyaspartics are polyureas, but not all polyureas are polyaspartic. Standard aromatic polyureas can discolor when exposed to UV light from an open garage door or window. Their very short working time also leaves little room for error during installation.",
+          ],
+        },
+        {
+          heading: "What is a polyaspartic garage floor coating?",
+          level: 2 as const,
+          paragraphs: [
+            "A polyaspartic coating is an aliphatic polyurea engineered to cure slightly slower than standard polyurea while staying UV-stable in direct sunlight. That makes it a popular choice for garage floors that see sun near the apron and for [patio and outdoor concrete coatings](/services/patio-outdoor-coatings).",
+            "Polyaspartic coatings resist UV yellowing, hot-tire pickup, de-icing salt, and household chemicals. Like epoxy and standard polyurea, however, polyaspartic coatings are not a fix for wet concrete. Concrete Network notes that polyaspartics should not be installed over slabs with high moisture vapor emission rates, because trapped moisture can cause bubbling or peeling.",
+          ],
+        },
+        {
+          heading: "Why many installers pair an epoxy base with a polyaspartic topcoat",
+          level: 2 as const,
+          paragraphs: [
+            "You do not always have to choose strictly between epoxy and polyaspartic. Many professional concrete coating installers combine them into a multi-coat hybrid system: an epoxy base coat that bonds deeply into diamond-ground concrete and holds the decorative flake broadcast, sealed under a clear polyaspartic topcoat.",
+            "Bob Harris of the Decorative Concrete Institute, quoted in Concrete Network, puts it directly: \"Regardless of the system you use, it's a good idea to topcoat with a clear polyaspartic aliphatic polyurea. This will give you better chemical resistance, hot tire resistance, and UV stability. This topcoat also protects the decorative chips and ensures long-lasting performance and easy maintenance.\"",
+            "That is the exact four-step system [Fusion Floors installs on garage floors](/services/garage-floor-epoxy):",
+          ],
+          list: {
+            ordered: true,
+            items: [
+              "**Surface prep:** Diamond grinding to properly profile the concrete for adhesion.",
+              "**Repair:** Filling cracks and pits in the slab before coating.",
+              "**Base coat and finish:** Applying an epoxy base coat with a decorative flake broadcast (choose from nine blends in our [color catalog](/color-catalog)) or a solid color finish.",
+              "**Topcoat and cure:** Sealing the floor with a polyaspartic topcoat and letting it cure before vehicle traffic returns.",
+            ],
+          },
+          closing: [
+            "Because the same Sparta-based crew handles prep, repair, and installation from start to finish, there is no handoff between a prep crew and a coating crew.",
+          ],
+        },
+        {
+          heading: "What matters most in Western Wisconsin garages",
+          level: 2 as const,
+          paragraphs: [
+            "In Western Wisconsin, the label on the bucket matters less than how the slab is prepared and how the finished system handles local conditions:",
+          ],
+          list: {
+            ordered: false,
+            items: [
+              "**Diamond grinding over acid etching:** Coating over smooth, sealed, or previously painted concrete is the most common reason garage floors peel. Mechanical diamond grinding opens the pores of the concrete so the base coat can bond.",
+              "**Road salt, slush, and freeze-thaw cycles:** Cars drag brine, sand, and melting snow into garages from November through April. A sealed system with a polyaspartic topcoat keeps salty slush on the surface where you can squeegee or rinse it off instead of soaking into bare concrete. Read more in [Epoxy Garage Floors in Western Wisconsin Winters](/blog/epoxy-garage-floors-western-wisconsin-winters).",
+              "**Sunlight at the garage door:** South- and west-facing garages get direct sun on the front few feet of the slab whenever the door is open. A UV-stable polyaspartic topcoat prevents that strip from yellowing over time.",
+              "**Slab condition and budget:** Cracks, pitting, old paint, and total square footage drive the real cost more than marketing labels. For national ranges and what changes an estimate, see [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
+            ],
+          },
+        },
+        {
+          heading: "Questions to ask when comparing quotes",
+          level: 2 as const,
+          paragraphs: [
+            "Before you pick a contractor in Sparta, La Crosse, Onalaska, Holmen, West Salem, or Tomah, ask every installer these five questions:",
+          ],
+          list: {
+            ordered: true,
+            items: [
+              "**How do you prepare the concrete?** Look for mechanical diamond grinding, not acid washing or a quick sweep.",
+              "**What is in each coat?** Ask specifically what is used for the base coat and what is used for the topcoat, rather than accepting a single brand name.",
+              "**How do you handle existing paint, cracks, and pits?** Old paint or a failed DIY kit has to come off down to bare concrete before any new coating goes down.",
+              "**When can I walk and park on the floor?** Cure times depend on the exact system and slab temperature, so get a clear return-to-service timeline in writing for your garage.",
+              "**Who does the actual installation?** Confirm whether the same local crew handles prep, repair, and coating.",
+            ],
+          },
+          closing: [
+            "If you want to look at flake samples in person and get a straightforward quote for your garage, [request a free estimate](/contact) or call Fusion Floors at (608) 633-4920.",
+          ],
+        },
+        {
+          heading: "Epoxy, polyaspartic, and polyurea: quick answers",
+          level: 2 as const,
+        },
+      ],
+      faqs: [
+        {
+          question: "Is polyaspartic better than epoxy for a garage floor?",
+          answer:
+            "Neither is automatically better in every layer. Epoxy excels as a thick, high-bond base coat on diamond-ground concrete, while polyaspartic excels as a UV-stable, chemical- and hot-tire-resistant topcoat. Pairing an epoxy base coat with a polyaspartic topcoat gives most Wisconsin garages the best properties of both materials.",
+        },
+        {
+          question: "What is the difference between polyurea and polyaspartic?",
+          answer:
+            "Polyaspartic is a subtype of polyurea. Standard polyurea cures extremely fast and can yellow in direct sunlight, while polyaspartic is an aliphatic polyurea formulated to resist UV yellowing and give installers a slightly longer working window.",
+        },
+        {
+          question: "Does Fusion Floors install polyaspartic garage floor coatings?",
+          answer:
+            "Fusion Floors installs a multi-coat garage floor system that uses an epoxy base coat (with decorative flake or solid color) finished with a polyaspartic topcoat over diamond-ground, repaired concrete. We serve Sparta, La Crosse, Onalaska, Holmen, West Salem, and Tomah.",
+        },
+        {
+          question: "Which garage floor coating holds up best to Wisconsin road salt?",
+          answer:
+            "A properly prepped multi-coat system sealed with a polyaspartic topcoat holds up well against road salt, snowmelt, and automotive fluids. The topcoat creates a non-porous barrier so salty slush stays on the surface for easy cleanup instead of penetrating bare concrete.",
+        },
+        {
+          question: "Will an epoxy garage floor turn yellow in the sun?",
+          answer:
+            "Unprotected epoxy can amber or chalk when exposed to direct UV light, such as near an open garage door. Finishing an epoxy base coat with a UV-stable polyaspartic topcoat prevents yellowing on sun-exposed areas of the slab.",
+        },
+        {
+          question: "Can you put polyaspartic or epoxy over a wet or painted garage floor?",
+          answer:
+            "No. Both epoxy and polyaspartic require bare, profiled concrete and should not be applied over old paint, failed coatings, or concrete with high moisture vapor emission. Proper diamond grinding and checking slab condition before coating are essential to prevent peeling or bubbling.",
+        },
+      ],
+      sources: [
+        {
+          text: "Concrete Network (Anne Balogh, updated August 2024), \"What's the Best Concrete Garage Floor Coating? Epoxy, Polyurea or Polyaspartic?\"",
+          url: "https://www.concretenetwork.com/concrete/garage_floor/best-coating.html",
+        },
+      ],
+    },
+    {
       slug: "epoxy-garage-floor-cost-western-wisconsin",
       title: "How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?",
       description:
@@ -1307,6 +1505,7 @@ export const siteConfig = {
           level: 3 as const,
           paragraphs: [
             "Solid color, decorative flake, and metallic finishes each change the material and labor involved. Fusion Floors offers all three, and flake comes in nine blends. You can browse them in the [color catalog](/color-catalog). Colors can look different on a screen, so it is worth seeing a physical sample before you decide.",
+            "The coating system under that finish also matters when you compare quotes. Our garage floors use an epoxy base coat and a polyaspartic topcoat. For how epoxy, polyaspartic, and polyurea differ, read [Epoxy vs. Polyaspartic vs. Polyurea for Wisconsin Garages](/blog/epoxy-vs-polyaspartic-vs-polyurea-wisconsin-garages).",
           ],
         },
         {
@@ -1435,6 +1634,7 @@ export const siteConfig = {
         "Day to day, the care is ordinary housekeeping. Knock loose snow off the mats and the wheel wells before it melts into a puddle, when you can. Sweep or rinse salt and gravel instead of leaving a berm of slush along the wall. Mop water that stands in a parking spot. A plastic shovel or a broom is easier on the surface than a metal blade. Mats at the door catch a lot of the mess, and they hold brine too, so shake them out rather than letting them stay wet. If a crack opens, a filled spot lifts, or a patch stays dark after the rest of the floor has dried, write it down. It is useful the next time the floor is looked at.",
         "If this is the winter the dust, the stains, or the paint that will not stay down started to matter, start with the condition of the slab. Fusion Floors is based in [Sparta](/locations/sparta) and installs [garage floor epoxy](/services/garage-floor-epoxy) for homeowners in [La Crosse](/locations/la-crosse), [Onalaska](/locations/onalaska), [Holmen](/locations/holmen), [Tomah](/locations/tomah), and [West Salem](/locations/west-salem). Estimates are free. The city pages note what to mention about salt, heat, and an unheated space. When you are ready, [contact us](/contact) and tell us about the floor.",
         "What changes the price of that floor, and what a quote should include, is covered in [How Much Does an Epoxy Garage Floor Cost in Western Wisconsin?](/blog/epoxy-garage-floor-cost-western-wisconsin).",
+        "If you are comparing coating names on those quotes, read [Epoxy vs. Polyaspartic vs. Polyurea for Wisconsin Garages](/blog/epoxy-vs-polyaspartic-vs-polyurea-wisconsin-garages).",
       ],
     },
   ],
