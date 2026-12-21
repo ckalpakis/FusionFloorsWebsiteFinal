@@ -41,12 +41,48 @@ function PostSection({
       {list && list.items.length > 0 && (
         <List ordered={list.ordered} items={list.items} />
       )}
+      {section.table && section.table.headers.length > 0 && (
+        <ComparisonTable headers={section.table.headers} rows={section.table.rows} />
+      )}
       {section.closing?.map((paragraph) => (
         <div key={paragraph} className="mt-4">
           <TextBlock text={paragraph} />
         </div>
       ))}
     </section>
+  );
+}
+
+function ComparisonTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
+  return (
+    <div className="mt-4 max-w-full overflow-x-auto">
+      <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+        <thead>
+          <tr>
+            {headers.map((header) => (
+              <th
+                key={header}
+                scope="col"
+                className="border border-ink/15 bg-ink/5 px-3 py-2 font-semibold text-ink align-top"
+              >
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.join("|")}>
+              {row.map((cell, index) => (
+                <td key={`${index}-${cell}`} className="border border-ink/15 px-3 py-2 align-top">
+                  {InlineMarkup.nodes(cell, linkClassName)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -73,7 +109,7 @@ export async function generateMetadata({
   const post = BlogPosts.bySlug(slug);
   if (!post) notFound();
   return pageMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
   });
@@ -151,7 +187,7 @@ export default async function BlogPostPage({
                 {post.sources.map((source) => (
                   <li key={source.url}>
                     {source.text}:{" "}
-                    <a href={source.url} className={linkClassName}>
+                    <a href={source.url} className={`${linkClassName} break-all`}>
                       {source.url}
                     </a>
                   </li>

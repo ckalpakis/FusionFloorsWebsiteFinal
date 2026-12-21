@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-const TOKEN = /(\*\*([^*]+)\*\*)|(\[([^\]]+)\]\((\/[^)\s]*)\))/g;
+const TOKEN = /(\*\*([^*]+)\*\*)|(\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\))/g;
 
 type MarkupSeg =
   | { kind: "text"; value: string }
   | { kind: "bold"; value: string }
   | { kind: "link"; label: string; href: string };
 
-/** Bold lead-ins and internal [label](/path) links inside blog and FAQ copy. */
+/** Bold lead-ins plus internal [label](/path) and external [label](https://...) links. */
 export class InlineMarkup {
   static readonly lightLink = "text-accent-ink underline underline-offset-2";
   static readonly darkLink = "text-accent underline underline-offset-2 hover:text-paper";
@@ -23,6 +23,14 @@ export class InlineMarkup {
       }
       if (seg.kind === "bold") {
         nodes.push(<strong key={`b-${index}`}>{seg.value}</strong>);
+        return;
+      }
+      if (seg.href.startsWith("https://")) {
+        nodes.push(
+          <a key={`a-${index}-${seg.href}`} href={seg.href} className={linkClassName}>
+            {seg.label}
+          </a>,
+        );
         return;
       }
       nodes.push(
@@ -75,6 +83,6 @@ export class InlineMarkup {
   static plain(text: string): string {
     return text
       .replace(/\*\*([^*]+)\*\*/g, "$1")
-      .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, "$1");
+      .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, "$1");
   }
 }
